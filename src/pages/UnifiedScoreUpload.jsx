@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { academicSessionsAPI, termsAPI, classLevelsAPI, studentsAPI, invalidateScoreCaches } from '../api/endpoints';
+import { SCORE_RULE_CSV_LINE } from '../lib/scoreRules';
+import { ScoreEntryRule } from '../components/scores/ScoreEntryRule';
 import { Upload, Download, FileText, CheckCircle, AlertCircle, Info } from 'lucide-react';
 
 export function UnifiedScoreUpload() {
@@ -79,10 +81,12 @@ export function UnifiedScoreUpload() {
                 const input = document.getElementById('csv-upload-input');
                 if (input) input.value = '';
                 setAlert({
-                    type: data.errors?.length > 0 ? 'warning' : 'success',
+                    type: data.errors?.length > 0 || data.not_uploaded_students?.length > 0 ? 'warning' : 'success',
                     message: data.errors?.length > 0
                         ? `Done with ${data.errors.length} issue(s). ${data.created} new, ${data.updated} updated.`
-                        : `All scores uploaded successfully! ${data.created} new, ${data.updated} updated.`
+                        : data.not_uploaded_students?.length > 0
+                            ? `Uploaded: ${data.created} new, ${data.updated} updated. ${data.not_uploaded_students.length} student(s) had no scores. Check the list below.`
+                            : `All scores uploaded successfully! ${data.created} new, ${data.updated} updated.`
                 });
             } else {
                 setAlert({ type: 'error', message: data.error || 'Something went wrong. Please try again.' });
@@ -108,6 +112,7 @@ export function UnifiedScoreUpload() {
             studentsList.sort((a, b) => (a.admission_number || '').localeCompare(b.admission_number || ''));
 
             let csv = 'admission_number,student_name,subject,ca1_score,ca2_score,obj_score,theory_score\n';
+            csv += SCORE_RULE_CSV_LINE;
             for (const student of studentsList) {
                 const name = `${student.first_name} ${student.middle_name || ''} ${student.last_name}`.replace(/\s+/g, ' ').trim();
                 csv += `${student.admission_number},${name},,,,, \n`;
@@ -232,12 +237,13 @@ export function UnifiedScoreUpload() {
             {result && result.created !== undefined && (
                 <div className="bg-white rounded-xl border border-gray-200 p-6">
                     <h2 className="text-sm font-semibold text-gray-900 mb-4">upload summary</h2>
-                    <div className="grid grid-cols-4 gap-3 mb-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
                         {[
                             { label: 'Created', value: result.created || 0, color: 'text-green-700' },
                             { label: 'Updated', value: result.updated || 0, color: 'text-blue-700' },
                             { label: 'Subjects', value: result.subjects_created || 0, color: 'text-purple-700' },
                             { label: 'Issues', value: result.errors?.length || 0, color: 'text-red-700' },
+                            { label: 'No scores', value: result.not_uploaded_students?.length || 0, color: 'text-amber-700' },
                         ].map(s => (
                             <div key={s.label} className="text-center p-3 rounded-lg bg-gray-50">
                                 <p className={`text-xl font-bold ${s.color}`}>{s.value}</p>
@@ -245,6 +251,18 @@ export function UnifiedScoreUpload() {
                             </div>
                         ))}
                     </div>
+
+                    {result.not_uploaded_students?.length > 0 && (
+                        <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                            <p className="font-semibold">
+                                {result.not_uploaded_students.length} student{result.not_uploaded_students.length === 1 ? '' : 's'} had no scores in this file, so nothing was recorded for them this term
+                            </p>
+                            <p className="mt-1">That is right for students who were not in school yet. If any of them <strong>were</strong> in school, upload their scores, or ABS for anything they did not sit.</p>
+                            <ul className="mt-2 max-h-40 overflow-y-auto list-disc pl-5">
+                                {result.not_uploaded_students.map(s => <li key={s.admission_number}>{s.admission_number}{s.name ? ` ${s.name}` : ''}</li>)}
+                            </ul>
+                        </div>
+                    )}
 
                     {result.errors?.length > 0 && (
                         <div className="space-y-1.5 max-h-48 overflow-y-auto">
@@ -258,6 +276,8 @@ export function UnifiedScoreUpload() {
                 </div>
             )}
 
+            <ScoreEntryRule />
+
             {/* Help */}
             <div className="bg-gray-50 rounded-xl border border-gray-200 p-5">
                 <h3 className="text-sm font-semibold text-gray-900 mb-2">How it works</h3>
@@ -265,7 +285,7 @@ export function UnifiedScoreUpload() {
                     <li>1. Download the template for your class — it has student names pre-filled</li>
                     <li>2. Fill in the <strong>subject</strong> name and scores for each student</li>
                     <li>3. For multiple subjects, copy each student's row and change the subject</li>
-                    <li>4. CA columns can be left blank for SS3 students</li>
+                    <li>4. CA columns can be left blank for SS3 students (a row with some scores filled counts empty cells as 0)</li>
                     <li>5. CA1 and CA2 are out of 15 each; OBJ + Theory together must not exceed 70; the total must not exceed 100</li>
                     <li>6. Grades, positions, and cumulative scores are calculated automatically</li>
                 </ul>

@@ -86,14 +86,14 @@ export function Broadsheet() {
     const exportCSV = () => {
         if (!sheet) return;
         const cols = sheet.columns;
-        const head1 = ['S/N', 'ADMISSION NO', 'NAME', ...sheet.subjects.flatMap(s => [s.name, '', '', '']), 'TOTAL', 'AVG (%)', 'POS'];
-        const head2 = ['', '', '', ...sheet.subjects.flatMap(() => cols), '', '', ''];
+        const head1 = ['S/N', 'ADMISSION NO', 'NAME', ...sheet.subjects.flatMap(s => [s.name, '', '', '']), 'TOTAL', 'TERMS', 'AVG (%)', 'POS'];
+        const head2 = ['', '', '', ...sheet.subjects.flatMap(() => cols), '', '', '', ''];
         const rows = sheet.students.map((st, i) => {
             const cells = sheet.subjects.flatMap(s => {
                 const c = st.scores[String(s.id)];
                 return c ? [c.c1 ?? '', c.c2 ?? '', c.c3 ?? '', c.c4 ?? ''] : ['', '', '', ''];
             });
-            return [i + 1, st.admission_number, st.name, ...cells, st.total ?? '', st.average ?? '', st.position ?? ''];
+            return [i + 1, st.admission_number, st.name, ...cells, st.total ?? '', st.terms_counted ?? '', st.average ?? '', st.position ?? ''];
         });
         const footer = [
             [],
@@ -218,6 +218,7 @@ export function Broadsheet() {
                                         <th key={s.id} colSpan={4} className="border border-emerald-800 px-1 py-1 whitespace-nowrap">{s.name.toUpperCase()}</th>
                                     ))}
                                     <th rowSpan={2} className="border border-emerald-800 px-1 py-1">TOTAL</th>
+                                    <th rowSpan={2} className="border border-emerald-800 px-1 py-1" title="Terms this student has results for. The average is over these terms.">TERMS</th>
                                     <th rowSpan={2} className="border border-emerald-800 px-1 py-1">AVG %</th>
                                     <th rowSpan={2} className="border border-emerald-800 px-1 py-1">POS</th>
                                 </tr>
@@ -251,6 +252,7 @@ export function Broadsheet() {
                                             );
                                         })}
                                         <td className="border px-1 py-1 text-center font-semibold">{fmt(st.total)}</td>
+                                        <td className={`border px-1 py-1 text-center ${st.terms_counted && sheet.students.some(o => (o.terms_counted || 0) > st.terms_counted) ? 'font-bold text-amber-700' : ''}`}>{st.terms_counted ?? '—'}</td>
                                         <td className={`border px-1 py-1 text-center font-semibold ${st.average !== null && !st.passed ? 'text-red-600' : 'text-gray-800'}`}>{fmt(st.average)}</td>
                                         <td className="border px-1 py-1 text-center">{st.position ?? '—'}</td>
                                     </tr>
@@ -258,6 +260,8 @@ export function Broadsheet() {
                             </tbody>
                         </table>
                     </div>
+
+                    <p className="mt-2 text-xs text-gray-600">AVG % is each student's average over the <strong>terms</strong> they have results for (TERMS). A student who joined later has fewer terms; a student who was in school but did not sit has 0 recorded, so that term still counts.</p>
 
                     {/* Footer stats — matches the manual sheet */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 border-t text-sm">

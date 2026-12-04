@@ -114,8 +114,9 @@ export function StudentPromotion() {
                 setSelectedStudents(promoted);
 
                 // Pre-fill Repeat with students the rules flagged Not Promoted.
-                // Incomplete / No Data are excluded on purpose: those students
-                // cannot be assessed yet, so stamping them would be a guess.
+                // No Data is excluded on purpose: those students have no results,
+                // so stamping them would be a guess. Students with fewer than 3
+                // terms are judged on the terms they sat (Dec 2026).
                 setRetainedStudents(
                     data.students
                         .filter(s => s.promotion_status === 'Not Promoted')
@@ -434,6 +435,11 @@ export function StudentPromotion() {
                                             </td>
                                             <td className="px-3 py-3 text-center font-bold text-gray-900">
                                                 {student.cumulative_average}%
+                                                {student.terms_completed > 0 && student.terms_completed < 3 && (
+                                                    <span className="block text-xs font-normal text-amber-700" title="Averaged over the terms this student has results for">
+                                                        over {student.terms_completed} term{student.terms_completed === 1 ? '' : 's'}
+                                                    </span>
+                                                )}
                                             </td>
                                             <td className="px-3 py-3 text-center text-sm">
                                                 <span className="font-semibold text-gray-900">

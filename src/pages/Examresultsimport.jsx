@@ -6,6 +6,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { academicSessionsAPI, termsAPI, classLevelsAPI, studentsAPI } from "../api/endpoints";
 import { Button } from "../components/ui/Button";
+import { SCORE_RULE_CSV_LINE } from '../lib/scoreRules';
+import { ScoreEntryRule } from '../components/scores/ScoreEntryRule';
 
 export function ExamResultsImport() {
     const navigate = useNavigate();
@@ -82,7 +84,8 @@ export function ExamResultsImport() {
 
             const data = await response.json();
             if (response.ok) {
-                setSuccess(`${activeTab === 'obj' ? 'OBJ/CBT' : 'Theory'} scores imported successfully!`);
+                setSuccess(`${activeTab === 'obj' ? 'OBJ/CBT' : 'Theory'} scores imported successfully!` +
+                    (data.skipped_blank ? ` ${data.skipped_blank} row(s) had no score and were left out (student not in school that term).` : ''));
                 setUploadResults(data);
                 setFile(null);
                 document.getElementById("csv-file").value = "";
@@ -123,6 +126,7 @@ export function ExamResultsImport() {
 
             if (type === 'obj') {
                 csv += 'admission_number,student_name,subject,obj_score,total_questions\n';
+                csv += SCORE_RULE_CSV_LINE;
                 for (const student of studentsList) {
                     const name = `${student.first_name} ${student.middle_name || ''} ${student.last_name}`.replace(/\s+/g, ' ').trim();
                     csv += `${student.admission_number},${name},,,\n`;
@@ -132,6 +136,7 @@ export function ExamResultsImport() {
                 csv += '# obj_score + theory_score must not exceed 70 combined\n';
             } else {
                 csv += 'admission_number,student_name,subject,theory_score\n';
+                csv += SCORE_RULE_CSV_LINE;
                 for (const student of studentsList) {
                     const name = `${student.first_name} ${student.middle_name || ''} ${student.last_name}`.replace(/\s+/g, ' ').trim();
                     csv += `${student.admission_number},${name},,\n`;
@@ -283,6 +288,8 @@ export function ExamResultsImport() {
                     )}
                 </div>
             </div>
+
+            <div className="mt-6"><ScoreEntryRule /></div>
 
             {/* Workflow */}
             <div className="mt-6 bg-white rounded-lg shadow p-6">

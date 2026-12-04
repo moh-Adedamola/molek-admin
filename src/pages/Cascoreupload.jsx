@@ -6,6 +6,8 @@
 import { useState, useEffect } from 'react';
 import { caScoresAPI, academicSessionsAPI, termsAPI, classLevelsAPI, studentsAPI } from '../api/endpoints';
 import { Button } from '../components/ui/Button';
+import { SCORE_RULE_CSV_LINE } from '../lib/scoreRules';
+import { ScoreEntryRule } from '../components/scores/ScoreEntryRule';
 
 export function CAScoreUpload() {
     const [file, setFile] = useState(null);
@@ -108,6 +110,7 @@ export function CAScoreUpload() {
             // Build CSV - one row per student, teacher fills in subject and scores
             let csv = '';
             csv += 'admission_number,student_name,subject,ca1_score,ca2_score\n';
+            csv += SCORE_RULE_CSV_LINE;
 
             for (const student of studentsList) {
                 const name = `${student.first_name} ${student.middle_name || ''} ${student.last_name}`.replace(/\s+/g, ' ').trim();
@@ -264,6 +267,9 @@ export function CAScoreUpload() {
                             <p className="text-2xl font-bold text-red-700">{result.errors?.length || result.failed || 0}</p>
                         </div>
                     </div>
+                    {result.skipped_blank > 0 && (
+                        <p className="mb-3 text-sm text-amber-800">{result.skipped_blank} row(s) had no CA scores and were left out (student not in school that term).</p>
+                    )}
                     {result.errors?.length > 0 && (
                         <div className="bg-red-50 rounded-xl p-4 border-2 border-red-200">
                             <h3 className="font-semibold text-red-800 mb-2"> Errors ({result.errors.length})</h3>
@@ -275,6 +281,8 @@ export function CAScoreUpload() {
                 </div>
             )}
 
+            <ScoreEntryRule />
+
             {/* Instructions */}
             <div className="bg-white rounded-2xl shadow-lg p-6">
                 <h2 className="text-xl font-bold text-gray-900 mb-4"> Instructions</h2>
@@ -284,6 +292,7 @@ export function CAScoreUpload() {
                     <li>The student_name column is just for reference — do not remove it</li>
                     <li>CA1 and CA2 scores must be 0-15 each</li>
                     <li>Upload <strong>before</strong> importing CBT results</li>
+                    <li>Leave both CA cells empty if the student was not in school; type <strong>ABS</strong> if they were in school but missed the test</li>
                 </ol>
             </div>
         </div>
