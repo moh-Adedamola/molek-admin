@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { studentsAPI, classLevelsAPI } from "../api/endpoints";
 import { Table } from "../components/ui/Table";
 import { Button } from "../components/ui/Button";
+import { RowMenu } from "../components/ui/RowMenu";
 import { Input } from "../components/ui/Input";
 import { Modal } from "../components/ui/Modal";
 
@@ -154,25 +155,31 @@ export function StudentsList() {
             render: (_, row) => (<input type="checkbox" aria-label={`Select ${row.admission_number}`} checked={selectedIds.includes(row.id)} onChange={() => toggleSelect(row.id)} className="w-4 h-4 rounded border-gray-300 text-blue-600 cursor-pointer" />),
         },
         {
-            key: "admission_number", label: "Admission No.",
+            key: "admission_number", label: "Student", cardTitle: true,
             render: (value, row) => (
                 <div className="flex items-center gap-2">
                     {row.passport ? (<img src={row.passport} alt="" className="w-8 h-8 rounded-full object-cover border border-gray-200" onError={(e) => { e.target.style.display = 'none'; }} />)
                     : (<div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500">{(row.first_name || '?').charAt(0)}</div>)}
-                    <button onClick={() => navigate(`/students/${row.id}/edit`)} className="text-blue-600 hover:underline font-semibold">{value}</button>
+                    <div className="min-w-0">
+                        <button onClick={() => navigate(`/students/${row.id}/edit`)} className="block text-left font-semibold text-gray-900 hover:underline">
+                            {row.full_name || `${row.first_name} ${row.middle_name ? row.middle_name + ' ' : ''}${row.last_name}`}
+                        </button>
+                        <span className="block text-sm text-gray-600">{value}</span>
+                    </div>
                 </div>
             ),
         },
-        { key: "full_name", label: "Full Name", render: (value, row) => value || `${row.first_name} ${row.middle_name ? row.middle_name + ' ' : ''}${row.last_name}` },
         { key: "class_level_name", label: "Class", render: (value) => <span className="bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-sm font-semibold">{value || 'N/A'}</span> },
-        { key: "gender", label: "Gender", hideOnMobile: true, render: (value) => value === 'M' ? 'Male' : 'Female' },
-        { key: "date_of_birth", label: "Date of Birth", hideOnMobile: true, render: (value) => value ? new Date(value).toLocaleDateString() : 'N/A' },
+        { key: "gender", label: "Gender", hideBelow: "xl", render: (value) => value === 'M' ? 'Male' : 'Female' },
+        { key: "date_of_birth", label: "Date of Birth", hideBelow: "xl", render: (value) => value ? new Date(value).toLocaleDateString() : 'N/A' },
         { key: "is_active", label: "Status", render: (value) => (<span className={`rounded-full px-3 py-1 text-sm font-semibold ${value ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>{value ? 'Active' : 'Inactive'}</span>) },
-        { key: "id", label: "Actions", render: (value, row) => (
-            <div className="flex gap-2">
+        { key: "id", label: "Actions", cardActions: true, render: (value, row) => (
+            <div className="flex items-center gap-2">
                 <Button size="sm" onClick={() => navigate(`/students/${value}/edit`)}>Edit</Button>
-                <Button size="sm" variant="secondary" onClick={() => setResetModal({ isOpen: true, student: row, credentials: null, busy: false })}>Reset password</Button>
-                <Button size="sm" variant="danger" onClick={() => setDeleteModal({ isOpen: true, studentId: value })}>Delete</Button>
+                <RowMenu label={`More actions for ${row.admission_number}`} items={[
+                    { label: "Reset password", onClick: () => setResetModal({ isOpen: true, student: row, credentials: null, busy: false }) },
+                    { label: "Delete", danger: true, onClick: () => setDeleteModal({ isOpen: true, studentId: value }) },
+                ]} />
             </div>
         )},
     ];

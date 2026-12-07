@@ -132,7 +132,7 @@ export function Broadsheet() {
             `}</style>
 
             <div className="flex items-center justify-between flex-wrap gap-2">
-                <h1 className="text-xl md:text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
                     <Table2 className="w-6 h-6 text-emerald-600" /> Broadsheet
                 </h1>
                 {sheet && (

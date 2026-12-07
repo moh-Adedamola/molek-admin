@@ -5,7 +5,7 @@ export function NotFound() {
   const navigate = useNavigate()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-brand flex items-center justify-center p-4">
       <div className="text-center">
         <div className="text-9xl mb-4">🏫</div>
         <h1 className="text-5xl font-bold text-white mb-2 font-poppins">Page Not Found</h1>

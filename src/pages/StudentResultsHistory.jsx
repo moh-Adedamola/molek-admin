@@ -210,7 +210,7 @@ export function StudentResultsHistory() {
                                 <h3 className="text-sm font-bold text-gray-800 bg-gray-100 px-3 py-2 rounded-lg">{sess}</h3>
                                 {Object.keys(grouped[sess]).sort().map((term) => (
                                     <div key={term} className="mt-3">
-                                        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1 px-1">{term}</p>
+                                        <p className="text-sm font-semibold text-gray-700 mb-1 px-1">{term}</p>
                                         <div className="overflow-x-auto">
                                             <table className="w-full text-sm">
                                                 <thead>

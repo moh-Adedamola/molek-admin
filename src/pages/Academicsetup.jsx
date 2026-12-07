@@ -290,9 +290,9 @@ export function AcademicSetup() {
 
     return (
         <div className="max-w-7xl mx-auto space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between flex-wrap gap-3">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900">Academic Setup</h1>
+                    <h1 className="text-2xl font-bold text-gray-900">Academic Setup</h1>
                     <p className="text-gray-600 mt-1">
                         Configure your school's academic structure
                     </p>
@@ -662,7 +662,7 @@ export function AcademicSetup() {
             {/* ========================================== */}
             {/* QUICK STATS */}
             {/* ========================================== */}
-            <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-8 text-white shadow-lg">
+            <div className="bg-brand rounded-2xl p-8 text-white shadow-lg">
                 <h2 className="text-2xl font-bold mb-4">Setup Status</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-white/20 backdrop-blur rounded-xl p-4 text-center">

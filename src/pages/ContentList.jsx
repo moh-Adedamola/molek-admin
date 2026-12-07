@@ -86,8 +86,8 @@ export function ContentList({ defaultContentType = "all", pageTitle = "Content M
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-gray-900">{pageTitle}</h1>
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <h1 className="text-2xl font-bold text-gray-900">{pageTitle}</h1>
         <Button onClick={() => navigate(createPath)}>
           Add {defaultContentType === "news" ? "News" : "Content"} +
         </Button>

@@ -167,7 +167,7 @@ export function ExamResultsManager() {
     return (
         <div className="max-w-7xl mx-auto space-y-5">
             {/* Header */}
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center flex-wrap gap-3">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-900">Results Manager</h1>
                     <p className="text-sm text-gray-500 mt-0.5">View and manage student exam results</p>
@@ -248,7 +248,7 @@ export function ExamResultsManager() {
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="bg-gray-50 border-b border-gray-200">
-                                    <th className="text-left py-3 px-4 font-medium text-gray-600">Student</th>
+                                    <th className="text-left py-3 px-4 font-medium text-gray-600 sticky left-0 z-10 bg-gray-50">Student</th>
                                     <th className="text-left py-3 px-3 font-medium text-gray-600">Subject</th>
                                     <th className="text-center py-3 px-2 font-medium text-gray-600">CA1</th>
                                     <th className="text-center py-3 px-2 font-medium text-gray-600">CA2</th>
@@ -267,9 +267,9 @@ export function ExamResultsManager() {
                             <tbody className="divide-y divide-gray-100">
                                 {results.map((r) => (
                                     <tr key={r.id} className="hover:bg-gray-50/50 transition-colors">
-                                        <td className="py-2.5 px-4">
+                                        <td className="py-2.5 px-4 sticky left-0 bg-white shadow-[1px_0_0_#e5e7eb] min-w-[9rem]">
                                             <p className="font-medium text-gray-900 text-sm">{r.student_name || r.admission_number}</p>
-                                            <p className="text-xs text-gray-400">{r.admission_number}</p>
+                                            <p className="text-xs text-gray-500">{r.admission_number}</p>
                                         </td>
                                         <td className="py-2.5 px-3 text-gray-700">{r.subject_name}</td>
                                         <td className="py-2.5 px-2 text-center">{r.ca1_score || 0}</td>

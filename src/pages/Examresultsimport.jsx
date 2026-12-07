@@ -162,7 +162,7 @@ export function ExamResultsImport() {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Import Exam Results</h1>
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">Import Exam Results</h1>
             <p className="text-gray-600 mb-6">Import OBJ/CBT or Theory scores. OBJ + Theory together: 70 marks maximum.</p>
 
             {/* Score Structure */}

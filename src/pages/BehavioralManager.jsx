@@ -129,21 +129,21 @@ export function BehavioralManager() {
             {/* Filters */}
             <div className="bg-white rounded-xl border border-gray-200 p-5 grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
-                    <label className="text-xs font-semibold text-gray-600 uppercase">Session</label>
+                    <label className="text-sm font-medium text-gray-700">Session</label>
                     <select aria-label="Session" value={sessionId} onChange={(e) => setSessionId(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg border-2 border-gray-200">
                         <option value="">— Select —</option>
                         {sessions.map((s) => <option key={s.id} value={s.id}>{s.name}{s.is_current ? ' (Current)' : ''}</option>)}
                     </select>
                 </div>
                 <div>
-                    <label className="text-xs font-semibold text-gray-600 uppercase">Term</label>
+                    <label className="text-sm font-medium text-gray-700">Term</label>
                     <select aria-label="Term" value={termId} onChange={(e) => setTermId(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg border-2 border-gray-200" disabled={!sessionId}>
                         <option value="">— Select —</option>
                         {terms.map((t) => <option key={t.id} value={t.id}>{t.name}{t.is_current ? ' (Current)' : ''}</option>)}
                     </select>
                 </div>
                 <div>
-                    <label className="text-xs font-semibold text-gray-600 uppercase">Class</label>
+                    <label className="text-sm font-medium text-gray-700">Class</label>
                     <select aria-label="Class" value={classFilter} onChange={(e) => setClassFilter(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg border-2 border-gray-200">
                         <option value="all">All Classes</option>
                         {classLevels.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -228,7 +228,7 @@ export function BehavioralManager() {
                     <div className="overflow-x-auto">
                         <table className="min-w-full text-sm">
                             <thead>
-                                <tr className="bg-gray-50 text-xs text-gray-600 uppercase">
+                                <tr className="bg-gray-50 text-sm text-gray-700">
                                     <th className="px-3 py-2 text-left">Student</th>
                                     <th className="px-3 py-2 text-center" title="Punctuality">Pun</th>
                                     <th className="px-3 py-2 text-center" title="Attendance">Att</th>

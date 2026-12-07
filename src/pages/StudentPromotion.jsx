@@ -246,7 +246,7 @@ export function StudentPromotion() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-3xl font-bold text-gray-900">Student Promotion</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Student Promotion</h1>
                 <p className="text-gray-600 mt-1">Analyze and promote students based on configurable rules</p>
             </div>
 
@@ -396,15 +396,15 @@ export function StudentPromotion() {
                         <table className="w-full">
                             <thead className="bg-gray-50">
                                 <tr>
-                                    <th className="px-3 py-3 text-left text-xs font-bold text-gray-500 uppercase">Select</th>
-                                    <th className="px-3 py-3 text-left text-xs font-bold text-amber-700 uppercase">Repeat</th>
-                                    <th className="px-3 py-3 text-left text-xs font-bold text-gray-500 uppercase">Adm No.</th>
-                                    <th className="px-3 py-3 text-left text-xs font-bold text-gray-500 uppercase">Name</th>
-                                    <th className="px-3 py-3 text-center text-xs font-bold text-gray-500 uppercase">Avg</th>
-                                    <th className="px-3 py-3 text-center text-xs font-bold text-gray-500 uppercase">Passed</th>
-                                    <th className="px-3 py-3 text-center text-xs font-bold text-gray-500 uppercase">Status</th>
-                                    <th className="px-3 py-3 text-left text-xs font-bold text-gray-500 uppercase">Remarks</th>
-                                    <th className="px-3 py-3 text-center text-xs font-bold text-gray-500 uppercase">Details</th>
+                                    <th className="px-3 py-3 text-left text-sm font-semibold text-gray-500">Select</th>
+                                    <th className="px-3 py-3 text-left text-sm font-semibold text-amber-700">Repeat</th>
+                                    <th className="px-3 py-3 text-left text-sm font-semibold text-gray-500">Adm No.</th>
+                                    <th className="px-3 py-3 text-left text-sm font-semibold text-gray-500 sticky left-0 z-10 bg-gray-50">Name</th>
+                                    <th className="px-3 py-3 text-center text-sm font-semibold text-gray-500">Avg</th>
+                                    <th className="px-3 py-3 text-center text-sm font-semibold text-gray-500">Passed</th>
+                                    <th className="px-3 py-3 text-center text-sm font-semibold text-gray-500">Status</th>
+                                    <th className="px-3 py-3 text-left text-sm font-semibold text-gray-500">Remarks</th>
+                                    <th className="px-3 py-3 text-center text-sm font-semibold text-gray-500">Details</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200">
@@ -430,7 +430,10 @@ export function StudentPromotion() {
                                             <td className="px-3 py-3 font-mono text-sm text-gray-900">
                                                 {student.admission_number}
                                             </td>
-                                            <td className="px-3 py-3 font-medium text-gray-900">
+                                            <td className={`px-3 py-3 font-medium text-gray-900 sticky left-0 shadow-[1px_0_0_#e5e7eb] min-w-[10rem] ${
+                                                selectedStudents.includes(student.student_id) ? 'bg-blue-50'
+                                                : retainedStudents.includes(student.student_id) ? 'bg-amber-50' : 'bg-white'
+                                            }`}>
                                                 {student.full_name}
                                             </td>
                                             <td className="px-3 py-3 text-center font-bold text-gray-900">

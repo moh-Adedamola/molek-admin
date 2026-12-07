@@ -1,1 +1,95 @@
 @import "tailwindcss";
+
+/* MOLEK school colours (Dec 2026 design pass).
+   One family for everything interactive: the school navy #1F3B6B used on the
+   website and report cards. The default blue/indigo/purple/violet/sky/emerald/teal
+   scales are all mapped onto it, so existing classes (bg-blue-600, text-purple-700
+   ...) render in school navy and the admin no longer mixes 37 shades.
+   Green stays for "success/passed", red for destructive actions, amber for warnings. */
+@theme {
+  --color-blue-50: #EEF2F8;
+  --color-blue-100: #DCE4F0;
+  --color-blue-200: #B9C8E0;
+  --color-blue-300: #8FA6CA;
+  --color-blue-400: #6481B0;
+  --color-blue-500: #3F6198;
+  --color-blue-600: #2B4C82;
+  --color-blue-700: #1F3B6B;
+  --color-blue-800: #192F57;
+  --color-blue-900: #132443;
+  --color-blue-950: #0C182E;
+  --color-indigo-50: #EEF2F8;
+  --color-indigo-100: #DCE4F0;
+  --color-indigo-200: #B9C8E0;
+  --color-indigo-300: #8FA6CA;
+  --color-indigo-400: #6481B0;
+  --color-indigo-500: #3F6198;
+  --color-indigo-600: #2B4C82;
+  --color-indigo-700: #1F3B6B;
+  --color-indigo-800: #192F57;
+  --color-indigo-900: #132443;
+  --color-indigo-950: #0C182E;
+  --color-purple-50: #EEF2F8;
+  --color-purple-100: #DCE4F0;
+  --color-purple-200: #B9C8E0;
+  --color-purple-300: #8FA6CA;
+  --color-purple-400: #6481B0;
+  --color-purple-500: #3F6198;
+  --color-purple-600: #2B4C82;
+  --color-purple-700: #1F3B6B;
+  --color-purple-800: #192F57;
+  --color-purple-900: #132443;
+  --color-purple-950: #0C182E;
+  --color-violet-50: #EEF2F8;
+  --color-violet-100: #DCE4F0;
+  --color-violet-200: #B9C8E0;
+  --color-violet-300: #8FA6CA;
+  --color-violet-400: #6481B0;
+  --color-violet-500: #3F6198;
+  --color-violet-600: #2B4C82;
+  --color-violet-700: #1F3B6B;
+  --color-violet-800: #192F57;
+  --color-violet-900: #132443;
+  --color-violet-950: #0C182E;
+  --color-sky-50: #EEF2F8;
+  --color-sky-100: #DCE4F0;
+  --color-sky-200: #B9C8E0;
+  --color-sky-300: #8FA6CA;
+  --color-sky-400: #6481B0;
+  --color-sky-500: #3F6198;
+  --color-sky-600: #2B4C82;
+  --color-sky-700: #1F3B6B;
+  --color-sky-800: #192F57;
+  --color-sky-900: #132443;
+  --color-sky-950: #0C182E;
+  --color-emerald-50: #EEF2F8;
+  --color-emerald-100: #DCE4F0;
+  --color-emerald-200: #B9C8E0;
+  --color-emerald-300: #8FA6CA;
+  --color-emerald-400: #6481B0;
+  --color-emerald-500: #3F6198;
+  --color-emerald-600: #2B4C82;
+  --color-emerald-700: #1F3B6B;
+  --color-emerald-800: #192F57;
+  --color-emerald-900: #132443;
+  --color-emerald-950: #0C182E;
+  --color-teal-50: #EEF2F8;
+  --color-teal-100: #DCE4F0;
+  --color-teal-200: #B9C8E0;
+  --color-teal-300: #8FA6CA;
+  --color-teal-400: #6481B0;
+  --color-teal-500: #3F6198;
+  --color-teal-600: #2B4C82;
+  --color-teal-700: #1F3B6B;
+  --color-teal-800: #192F57;
+  --color-teal-900: #132443;
+  --color-teal-950: #0C182E;
+  --color-brand: #1F3B6B;
+  --color-brand-dark: #192F57;
+  --color-cream: #F9D89C;
+  --color-cream-soft: #FDF3DD;
+}
+
+/* Visible keyboard focus everywhere, in the school navy. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid #1F3B6B; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

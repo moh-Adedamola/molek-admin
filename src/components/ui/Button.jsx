@@ -7,14 +7,14 @@ export function Button({
   className = "",
   ...props
 }) {
-  const baseStyles = "font-semibold rounded-xl transition-all duration-300 flex items-center justify-center gap-2"
+  const baseStyles = "font-semibold rounded-xl transition-colors duration-150 flex items-center justify-center gap-2"
 
+  // One look per job: navy for the main action, grey for secondary, red only for destructive.
   const variants = {
-    primary:
-      "bg-gradient-to-r from-blue-700 to-blue-800 hover:from-blue-800 hover:to-blue-900 text-white hover:scale-105 hover:shadow-lg",
-    secondary: "bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600",
-    danger: "bg-red-700 hover:bg-red-800 text-white hover:scale-105",
-    outline: "border-2 border-blue-700 text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20",
+    primary: "bg-brand hover:bg-brand-dark text-white",
+    secondary: "bg-gray-100 text-gray-900 border border-gray-300 hover:bg-gray-200",
+    danger: "bg-red-700 hover:bg-red-800 text-white",
+    outline: "border-2 border-brand text-brand hover:bg-blue-50",
   }
 
   const sizes = {
@@ -26,10 +26,12 @@ export function Button({
   return (
     <button
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`}
       {...props}
     >
-      {loading ? "⏳" : children}
+      {loading && <span aria-hidden="true" className="h-4 w-4 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" />}
+      {children}
     </button>
   )
 }

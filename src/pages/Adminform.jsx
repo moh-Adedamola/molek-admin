@@ -95,7 +95,7 @@ export function AdminForm() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">
+      <h1 className="text-2xl font-bold text-gray-900 mb-6">
         {mode === "create" ? "Create New Admin" : "Edit Admin"}
       </h1>
 

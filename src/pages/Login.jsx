@@ -62,69 +62,76 @@ const handleAdminLogin = async (e) => {
 
 
 
+  const fieldClass = "w-full text-base px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-blue-100 to-indigo-200 flex items-center justify-center p-2 sm:p-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm sm:max-w-md p-4 sm:p-6 md:p-8 border border-gray-200">
-        <div className="text-center mb-6 sm:mb-8">
-          <img src="/logo.webp" alt="Logo" className="h-12 sm:h-16 w-auto mx-auto mb-3 sm:mb-4" />
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 font-sans mb-1 sm:mb-2">
-            MOLEK SCHOOLS
-          </h1>
-          <p className="text-sm sm:text-base text-gray-600">Admin Portal</p>
+    <div className="min-h-screen bg-cream-soft flex flex-col lg:flex-row">
+      <section className="bg-brand text-white px-6 py-8 sm:px-10 lg:w-[44%] lg:min-h-screen lg:flex lg:flex-col lg:justify-between lg:p-14">
+        <div className="flex items-center gap-3">
+          <img src="/logo.webp" alt="" className="h-12 w-12 rounded-full bg-white p-1 object-contain" />
+          <p className="text-lg font-semibold">MOLEK Schools</p>
         </div>
+        <div className="hidden lg:block max-w-sm">
+          <p className="text-3xl font-bold leading-tight text-cream">Staff sign-in</p>
+          <p className="mt-3 text-base text-blue-100 leading-relaxed">
+            Record scores, manage students and fees, and keep the school website up to date.
+          </p>
+        </div>
+        <p className="hidden lg:block text-sm text-blue-200">For school staff only. Parents and students sign in on the school website.</p>
+      </section>
 
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg">
-            {error}
-          </div>
-        )}
+      <main className="flex-1 flex items-start lg:items-center justify-center px-4 py-8 sm:px-8">
+        <div className="w-full max-w-sm">
+          <h1 className="text-2xl font-bold text-gray-900">Sign in to the admin</h1>
+          <p className="text-sm text-gray-600 mt-1 mb-6">Use the username and password the school gave you.</p>
 
-        <form onSubmit={handleAdminLogin} className="space-y-3 sm:space-y-4">
-          <div className="flex flex-col gap-2">
-            <label className="font-semibold text-gray-700">
-              Username
-              <span className="text-red-500 ml-1">*</span>
-            </label>
-            <input
-              type="text"
-              placeholder="Enter admin username"
-              value={formData.username}
-              onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-              required
-              autoComplete="username"
-              className="text-sm sm:text-base px-4 py-4 rounded-2xl border-2 transition-all shadow-sm hover:shadow-md border-gray-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            <label className="font-semibold text-gray-700">
-              Password
-              <span className="text-red-500 ml-1">*</span>
-            </label>
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter password"
-                value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                required
-                autoComplete="current-password"
-                className="w-full text-sm sm:text-base px-4 py-4 pr-12 rounded-2xl border-2 transition-all shadow-sm hover:shadow-md border-gray-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
+          {error && (
+            <div role="alert" className="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-lg text-sm">
+              {error}
             </div>
-          </div>
-          <Button type="submit" loading={loading} className="w-full text-sm sm:text-base py-2.5 sm:py-3">
-            Admin Sign In 
-          </Button>
-        </form>
-      </div>
+          )}
+
+          <form onSubmit={handleAdminLogin} className="space-y-4">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="login-username" className="text-sm font-semibold text-gray-800">Username</label>
+              <input
+                id="login-username"
+                type="text"
+                value={formData.username}
+                onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                required
+                autoComplete="username"
+                className={fieldClass}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="login-password" className="text-sm font-semibold text-gray-800">Password</label>
+              <div className="relative">
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  value={formData.password}
+                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  required
+                  autoComplete="current-password"
+                  className={`${fieldClass} pr-12`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded text-gray-500 hover:text-gray-800"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
+              </div>
+            </div>
+            <Button type="submit" loading={loading} className="w-full text-base py-3">
+              Sign in
+            </Button>
+          </form>
+        </div>
+      </main>
     </div>
   )
 }

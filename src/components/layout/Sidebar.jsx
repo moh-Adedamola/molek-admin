@@ -52,7 +52,7 @@ export function Sidebar() {
                         <img src="/logo.webp" alt="MOLEK" className="h-10 w-auto object-contain" />
                         <div>
                             <p className="text-sm font-bold text-gray-900 leading-tight">MOLEK</p>
-                            <p className="text-[11px] text-gray-600 uppercase tracking-wider">School Admin</p>
+                            <p className="text-xs text-gray-600">School admin</p>
                         </div>
                     </div>
                 </div>
@@ -65,7 +65,7 @@ export function Sidebar() {
                                 type="button"
                                 onClick={() => toggleGroup(group.label)}
                                 aria-expanded={!collapsedGroups[group.label]}
-                                className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-gray-600 uppercase tracking-wider hover:text-gray-900 transition-colors"
+                                className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors"
                             >
                                 <span>{group.label}</span>
                                 {collapsedGroups[group.label] ? <ChevronRight size={12} aria-hidden="true" /> : <ChevronDown size={12} aria-hidden="true" />}

@@ -148,7 +148,7 @@ export function StudentBulkUpload() {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-bold text-gray-900 mb-8">
+            <h1 className="text-2xl font-bold text-gray-900 mb-6">
                 Bulk Upload Students
             </h1>
 
@@ -178,7 +178,7 @@ export function StudentBulkUpload() {
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
                             <div
-                                className="bg-gradient-to-r from-blue-500 to-purple-600 h-4 rounded-full transition-all duration-300 ease-out flex items-center justify-end pr-2"
+                                className="bg-brand h-4 rounded-full transition-all duration-300 ease-out flex items-center justify-end pr-2"
                                 style={{ width: `${uploadProgress}%` }}
                             >
                                 {uploadProgress > 10 && (

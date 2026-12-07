@@ -65,6 +65,7 @@ export function AdminsList() {
   const columns = [
     {
       key: "username",
+      cardTitle: true,
       label: "Username",
       render: (value, row) => (
         <div className="flex items-center gap-2">
@@ -100,6 +101,7 @@ export function AdminsList() {
     { key: "phone_number", label: "Phone" },
     {
       key: "id",
+      cardActions: true,
       label: "Actions",
       render: (value) => (
         <div className="flex gap-2">
@@ -120,14 +122,14 @@ export function AdminsList() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Admin Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Admin Management</h1>
           <p className="text-gray-600 mt-1">
             {stats.total_admins} admins • {stats.total_superadmins} superadmins
           </p>
         </div>
-        <Button onClick={() => navigate("/admins/create")}>Add Admin +</Button>
+        <Button onClick={() => navigate("/admins/create")}>Add admin</Button>
       </div>
 
       <div className="flex flex-col md:flex-row gap-4">

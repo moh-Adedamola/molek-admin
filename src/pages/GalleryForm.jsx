@@ -147,7 +147,7 @@ export function GalleryForm() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">
+      <h1 className="text-2xl font-bold text-gray-900 mb-6">
         Create New Gallery 
       </h1>
 
@@ -233,7 +233,7 @@ export function GalleryForm() {
             </div>
             <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-300 ease-out shadow-lg"
+                className="bg-brand h-3 rounded-full transition-all duration-300 ease-out shadow-lg"
                 style={{ width: `${progress}%` }}
               />
             </div>

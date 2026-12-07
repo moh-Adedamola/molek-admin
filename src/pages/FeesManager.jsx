@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { feesAPI, classLevelsAPI } from "../api/endpoints";
 import { Button } from "../components/ui/Button";
-import { Modal } from "../components/ui/Modal";
+import { useConfirm } from "../components/ui/confirmContext";
 import { Wallet, Download, Upload, AlertTriangle, RefreshCw } from "lucide-react";
 
 export function FeesManager() {
@@ -11,7 +11,7 @@ export function FeesManager() {
     const [uploadFile, setUploadFile] = useState(null);
     const [uploading, setUploading] = useState(false);
     const [downloading, setDownloading] = useState(false);
-    const [resetModal, setResetModal] = useState(false);
+    const confirm = useConfirm();
     const [resetting, setResetting] = useState(false);
     const [message, setMessage] = useState(null);
     const [uploadResult, setUploadResult] = useState(null);
@@ -78,12 +78,17 @@ export function FeesManager() {
     };
 
     const handleResetAll = async () => {
+        const ok = await confirm({
+            title: "Mark every student as unpaid?",
+            message: "Every active student's fee status goes back to unpaid. Payments recorded this term are cleared. This normally happens automatically when a new term starts.",
+            requireText: "UNPAID", confirmLabel: "Mark all unpaid", danger: true,
+        });
+        if (!ok) return;
         setResetting(true);
         try {
             const res = await feesAPI.resetAll();
             setMessage({ type: 'success', text: res.data.message });
             fetchOverview();
-            setResetModal(false);
         } catch {
             setMessage({ type: 'error', text: 'Reset failed.' });
         } finally {
@@ -98,7 +103,6 @@ export function FeesManager() {
                     <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2"><Wallet size={26} /> Fees Manager</h1>
                     <p className="text-sm text-gray-500 mt-0.5">Manage student fee payment status</p>
                 </div>
-                <Button variant="danger" onClick={() => setResetModal(true)}><RefreshCw size={16} className="mr-1" /> Reset All</Button>
             </div>
 
             {message && (
@@ -177,16 +181,17 @@ export function FeesManager() {
                 </div>
             )}
 
-            <Modal isOpen={resetModal} title="Reset all fees?" onClose={() => setResetModal(false)}
-                actions={[
-                    { label: "Cancel", variant: "secondary", onClick: () => setResetModal(false) },
-                    { label: resetting ? "Resetting..." : "Reset All", variant: "danger", onClick: handleResetAll, disabled: resetting }
-                ]}>
-                <div className="flex gap-3">
-                    <AlertTriangle className="text-yellow-500 flex-shrink-0" size={24} />
-                    <p className="text-gray-700">This will mark every active student as <b>unpaid</b>. This is normally done automatically when a new term starts. Continue?</p>
-                </div>
-            </Modal>
+            <section aria-labelledby="new-term-heading" className="bg-white rounded-xl border border-red-200 p-6">
+                <h2 id="new-term-heading" className="text-base font-semibold text-gray-900 flex items-center gap-2">
+                    <AlertTriangle size={18} className="text-red-700" /> Start of a new term
+                </h2>
+                <p className="text-sm text-gray-600 mt-1 mb-4 max-w-prose">
+                    Marks every active student as unpaid. Only use this if the automatic reset did not run when the term changed.
+                </p>
+                <Button variant="danger" onClick={handleResetAll} loading={resetting} disabled={resetting}>
+                    <RefreshCw size={16} className="mr-1" /> Mark all students unpaid
+                </Button>
+            </section>
         </div>
     );
 }
@@ -194,7 +199,7 @@ export function FeesManager() {
 function Stat({ label, value, color }) {
     return (
         <div className="p-4 bg-gray-50 rounded-lg">
-            <div className="text-xs text-gray-500 uppercase tracking-wide">{label}</div>
+            <div className="text-sm text-gray-600">{label}</div>
             <div className={`text-2xl font-bold mt-1 ${color}`}>{value}</div>
         </div>
     );

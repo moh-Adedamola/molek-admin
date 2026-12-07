@@ -138,7 +138,7 @@ export function CAScoreUpload() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-3xl font-bold text-gray-900">CA Score Upload (CA1 + CA2)</h1>
+                <h1 className="text-2xl font-bold text-gray-900">CA Score Upload (CA1 + CA2)</h1>
                 <p className="text-gray-600 mt-1">Upload Continuous Assessment scores: CA1 (15) + CA2 (15) = 30 marks</p>
             </div>
 
@@ -222,6 +222,8 @@ export function CAScoreUpload() {
                     </div>
                 </div>
 
+                <div className="mb-4"><ScoreEntryRule /></div>
+
                 {/* File Upload */}
                 <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center mb-4 hover:border-blue-400 transition-colors">
                     <input type="file" accept=".csv" onChange={handleFileChange} className="hidden" id="csv-upload" />
@@ -280,8 +282,6 @@ export function CAScoreUpload() {
                     )}
                 </div>
             )}
-
-            <ScoreEntryRule />
 
             {/* Instructions */}
             <div className="bg-white rounded-2xl shadow-lg p-6">

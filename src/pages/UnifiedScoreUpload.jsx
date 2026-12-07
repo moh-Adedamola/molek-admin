@@ -178,7 +178,10 @@ export function UnifiedScoreUpload() {
                         {downloadingTemplate ? 'Generating...' : 'Download'}
                     </button>
                 </div>
+                {!templateClass && <p className="text-xs text-gray-600 mt-2">Choose a class first.</p>}
             </div>
+
+            <ScoreEntryRule />
 
             {/* Step 2: Fill and upload */}
             <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -231,12 +234,17 @@ export function UnifiedScoreUpload() {
                     className="w-full mt-4 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-2.5 rounded-lg text-sm font-medium transition-colors">
                     {uploading ? 'Uploading and processing...' : 'Upload scores'}
                 </button>
+                {!uploading && (!formData.sessionId || !formData.termId || !file) && (
+                    <p className="text-xs text-gray-600 mt-2 text-center">
+                        {!formData.sessionId ? 'Choose a session first.' : !formData.termId ? 'Choose a term first.' : 'Select your CSV file to upload.'}
+                    </p>
+                )}
             </div>
 
             {/* Results */}
             {result && result.created !== undefined && (
                 <div className="bg-white rounded-xl border border-gray-200 p-6">
-                    <h2 className="text-sm font-semibold text-gray-900 mb-4">upload summary</h2>
+                    <h2 className="text-sm font-semibold text-gray-900 mb-4">Upload summary</h2>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
                         {[
                             { label: 'Created', value: result.created || 0, color: 'text-green-700' },
@@ -276,7 +284,6 @@ export function UnifiedScoreUpload() {
                 </div>
             )}
 
-            <ScoreEntryRule />
 
             {/* Help */}
             <div className="bg-gray-50 rounded-xl border border-gray-200 p-5">
