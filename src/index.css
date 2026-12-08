@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* The admin is designed in light only. Without this, Tailwind switches the
+   dark: styles on whenever the computer is in dark mode, which hid page
+   headings and filters on a dark background. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { color-scheme: light; }
+
 /* MOLEK school colours (Dec 2026 design pass).
    One family for everything interactive: the school navy #1F3B6B used on the
    website and report cards. The default blue/indigo/purple/violet/sky/emerald/teal

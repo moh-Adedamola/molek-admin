@@ -9,7 +9,7 @@ export function MainLayout({ children }) {
   // A different browser-tab title for every page ("Students | MOLEK Admin").
   useEffect(() => { document.title = `${pageTitle(pathname)} | MOLEK Admin` }, [pathname])
   return (
-    <div className="flex h-screen bg-background dark:bg-gray-900">
+    <div className="flex h-screen bg-gray-50">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header />
