@@ -54,7 +54,7 @@ export function Dashboard() {
                 <h1 className="text-2xl font-bold text-gray-900">
                     Welcome back, {user?.full_name || user?.username}
                 </h1>
-                <p className="text-sm text-gray-500 mt-1">Here's what's happening with your school</p>
+                <p className="text-sm text-gray-500 mt-1">Pick a task below, or use the menu on the left.</p>
             </div>
 
             {/* Stats */}

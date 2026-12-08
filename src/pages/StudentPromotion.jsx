@@ -246,8 +246,8 @@ export function StudentPromotion() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-gray-900">Student Promotion</h1>
-                <p className="text-gray-600 mt-1">Analyze and promote students based on configurable rules</p>
+                <h1 className="text-2xl font-bold text-gray-900">Promotion</h1>
+                <p className="text-gray-600 mt-1">Check which students meet the promotion rules, then move them to their next class.</p>
             </div>
 
             {/* Alert */}
@@ -264,23 +264,23 @@ export function StudentPromotion() {
 
             {/* Filters */}
             <div className="bg-white rounded-2xl shadow-lg p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-4"> Select Class & Session</h2>
+                <h2 className="text-lg font-bold text-gray-900 mb-4"> Choose a class</h2>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
                         <label className="block text-sm font-semibold text-gray-700 mb-2">Session</label>
                         <select aria-label="Session" value={filters.sessionId} onChange={(e) => setFilters(prev => ({ ...prev, sessionId: e.target.value }))}
                             className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
-                            <option value="">Select Session</option>
+                            <option value="">Select session</option>
                             {sessions.map(s => (
                                 <option key={s.id} value={s.id}>{s.name} {s.is_current ? '(Current)' : ''}</option>
                             ))}
                         </select>
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Class Level</label>
-                        <select aria-label="Class Level" value={filters.classLevel} onChange={(e) => setFilters(prev => ({ ...prev, classLevel: e.target.value }))}
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">Class</label>
+                        <select aria-label="Class" value={filters.classLevel} onChange={(e) => setFilters(prev => ({ ...prev, classLevel: e.target.value }))}
                             className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
-                            <option value="">Select Class</option>
+                            <option value="">Select class</option>
                             {classLevels.map(c => (
                                 <option key={c.id} value={c.id}>{c.name}</option>
                             ))}
@@ -290,7 +290,7 @@ export function StudentPromotion() {
                         <label className="block text-sm font-semibold text-gray-700 mb-2">Promote into session</label>
                         <select aria-label="Promote into session" value={targetSessionId} onChange={(e) => setTargetSessionId(e.target.value)}
                             className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
-                            <option value="">Select Session</option>
+                            <option value="">Select session</option>
                             {sessions.map(s => (
                                 <option key={s.id} value={s.id}>{s.name} {s.is_current ? '(Current)' : ''}</option>
                             ))}
@@ -299,7 +299,7 @@ export function StudentPromotion() {
                     </div>
                     <div className="flex items-end">
                         <Button variant="primary" onClick={loadPromotionData} loading={loading} className="w-full">
-                             Analyze Promotion
+                             Check students
                         </Button>
                     </div>
                 </div>
@@ -310,7 +310,7 @@ export function StudentPromotion() {
                             
                             <div>
                                 <p className="font-bold text-blue-900">
-                                    Promotion Path: {currentClassName} → {nextClass}
+                                    Moving from {currentClassName} → {nextClass}
                                 </p>
                                 <p className="text-sm text-blue-700">
                                     {nextClass === 'GRADUATED' ? 'Students will be marked as graduated' : `Students will be moved to ${nextClass}`}
@@ -324,10 +324,10 @@ export function StudentPromotion() {
             {/* Rules Applied */}
             {rulesApplied && (
                 <div className="bg-white rounded-2xl shadow-lg p-6">
-                    <h2 className="text-lg font-bold text-gray-900 mb-3"> Promotion Rules Applied</h2>
+                    <h2 className="text-lg font-bold text-gray-900 mb-3"> Rules used for this class</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                         <div className="bg-gray-50 p-3 rounded-lg">
-                            <p className="text-gray-500">Pass Mark</p>
+                            <p className="text-gray-500">Pass mark</p>
                             <p className="font-bold text-gray-900 text-lg">{rulesApplied.pass_mark}%</p>
                         </div>
                         <div className="bg-gray-50 p-3 rounded-lg">
@@ -335,11 +335,11 @@ export function StudentPromotion() {
                             <p className="font-bold text-gray-900">{rulesApplied.compulsory_subjects?.join(', ') || 'None'}</p>
                         </div>
                         <div className="bg-gray-50 p-3 rounded-lg">
-                            <p className="text-gray-500">Min Additional</p>
+                            <p className="text-gray-500">Other subjects to pass</p>
                             <p className="font-bold text-gray-900 text-lg">{rulesApplied.minimum_additional}</p>
                         </div>
                         <div className="bg-gray-50 p-3 rounded-lg">
-                            <p className="text-gray-500">Total Min Subjects</p>
+                            <p className="text-gray-500">Subjects to pass in total</p>
                             <p className="font-bold text-gray-900 text-lg">{rulesApplied.total_minimum}</p>
                         </div>
                         {rulesApplied.allow_carryover && (
@@ -364,15 +364,15 @@ export function StudentPromotion() {
                     </div>
                     <div className="bg-yellow-50 rounded-2xl p-5 border-2 border-yellow-200 text-center">
                         <p className="text-3xl font-bold text-yellow-700">{promotionStats.promoted_with_carryover || 0}</p>
-                        <p className="text-sm text-yellow-600 mt-1"> With Carryover</p>
+                        <p className="text-sm text-yellow-600 mt-1"> Promoted with carry-over</p>
                     </div>
                     <div className="bg-red-50 rounded-2xl p-5 border-2 border-red-200 text-center">
                         <p className="text-3xl font-bold text-red-700">{promotionStats.not_promoted}</p>
-                        <p className="text-sm text-red-600 mt-1"> Not Promoted</p>
+                        <p className="text-sm text-red-600 mt-1"> Not promoted</p>
                     </div>
                     <div className="bg-gray-50 rounded-2xl p-5 border-2 border-gray-200 text-center">
                         <p className="text-3xl font-bold text-gray-700">{promotionStats.no_data || 0}</p>
-                        <p className="text-sm text-gray-600 mt-1"> No Data</p>
+                        <p className="text-sm text-gray-600 mt-1"> No results yet</p>
                     </div>
                 </div>
             )}
@@ -386,7 +386,7 @@ export function StudentPromotion() {
                         </h2>
                         <div className="flex gap-2 flex-wrap">
                             <Button variant="outline" size="sm" onClick={selectAll}>All</Button>
-                            <Button variant="outline" size="sm" onClick={selectPromoted}>Promoted Only</Button>
+                            <Button variant="outline" size="sm" onClick={selectPromoted}>Promoted only</Button>
                             <Button variant="outline" size="sm" onClick={selectNone}>None</Button>
                             <Button variant="outline" size="sm" onClick={retainNotPromoted}>Repeat: Not Promoted</Button>
                         </div>
@@ -398,7 +398,7 @@ export function StudentPromotion() {
                                 <tr>
                                     <th className="px-3 py-3 text-left text-sm font-semibold text-gray-500">Select</th>
                                     <th className="px-3 py-3 text-left text-sm font-semibold text-amber-700">Repeat</th>
-                                    <th className="px-3 py-3 text-left text-sm font-semibold text-gray-500">Adm No.</th>
+                                    <th className="px-3 py-3 text-left text-sm font-semibold text-gray-500">Admission no.</th>
                                     <th className="px-3 py-3 text-left text-sm font-semibold text-gray-500 sticky left-0 z-10 bg-gray-50">Name</th>
                                     <th className="px-3 py-3 text-center text-sm font-semibold text-gray-500">Avg</th>
                                     <th className="px-3 py-3 text-center text-sm font-semibold text-gray-500">Passed</th>
@@ -528,16 +528,16 @@ export function StudentPromotion() {
             {!loading && filters.classLevel && students.length === 0 && (
                 <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
                     
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">No Students Found</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">No students found</h3>
                     <p className="text-gray-600">
-                        No active students found in {currentClassName}. Click "Analyze Promotion" to load data.
+                        No active students found in {currentClassName}. Press "Check students" to load them.
                     </p>
                 </div>
             )}
 
             {/* Confirmation Modal */}
             <Modal isOpen={isConfirmOpen}
-                title={nextClass === 'GRADUATED' ? 'Confirm Graduation' : 'Confirm Promotion'}
+                title={nextClass === 'GRADUATED' ? 'Confirm graduation' : 'Promote selected students'}
                 onClose={() => setIsConfirmOpen(false)}
                 actions={[
                     { label: "Cancel", onClick: () => setIsConfirmOpen(false) },

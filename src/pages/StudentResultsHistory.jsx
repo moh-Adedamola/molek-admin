@@ -132,7 +132,7 @@ export function StudentResultsHistory() {
     return (
         <div className="p-6 max-w-6xl mx-auto">
             <div className="mb-6">
-                <h1 className="text-2xl font-bold text-gray-900">Student Results History</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Results history</h1>
                 <p className="text-gray-600 mt-1">
                     Find a student by admission number and see every result across all their
                     sessions — including sessions they have been promoted out of. Edit anything

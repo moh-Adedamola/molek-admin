@@ -149,8 +149,8 @@ export function UnifiedScoreUpload() {
     return (
         <div className="max-w-3xl mx-auto space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-gray-900">Upload Scores</h1>
-                <p className="text-sm text-gray-500 mt-1">Upload all scores (CA1 15, CA2 15, OBJ + Theory 70 combined) in a single CSV file</p>
+                <h1 className="text-2xl font-bold text-gray-900">Upload scores</h1>
+                <p className="text-sm text-gray-500 mt-1">All scores for one class in one CSV file: CA1 (out of 15), CA2 (out of 15), and OBJ plus theory (out of 70).</p>
                 <nav aria-label="Other score uploads" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     <Link to="/exam-results" className="font-semibold text-blue-700 underline underline-offset-2">Import CBT objective scores (from the CBT app)</Link>
                     <Link to="/ca-scores" className="font-semibold text-blue-700 underline underline-offset-2">Upload CA scores only</Link>

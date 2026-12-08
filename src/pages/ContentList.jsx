@@ -19,7 +19,7 @@ const stripHtml = (html) => {
     .trim()
 }
 
-export function ContentList({ defaultContentType = "all", pageTitle = "Content Management" }) {
+export function ContentList({ defaultContentType = "all", pageTitle = "Content" }) {
   const navigate = useNavigate()
   const toast = useToast();
   const [content, setContent] = useState([])
@@ -87,9 +87,12 @@ export function ContentList({ defaultContentType = "all", pageTitle = "Content M
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="text-2xl font-bold text-gray-900">{pageTitle}</h1>
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">{pageTitle}</h1>
+          <p className="text-sm text-gray-600 mt-1">{defaultContentType === "news" ? "News articles shown on the school website." : "Videos, pictures and posts shown on the school website."}</p>
+        </div>
         <Button onClick={() => navigate(createPath)}>
-          Add {defaultContentType === "news" ? "News" : "Content"} +
+          Add {defaultContentType === "news" ? "news" : "content"}
         </Button>
       </div>
 

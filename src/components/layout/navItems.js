@@ -12,9 +12,9 @@ export const navGroups = [
             { path: "/admins", label: "Admins", icon: Users },
             { path: "/students", label: "Students", icon: GraduationCap },
             { path: "/students/promote", label: "Promotion", icon: ArrowUpCircle },
-            { path: "/students/promotion-rules", label: "Promotion Rules", icon: SlidersHorizontal },
-            { path: "/students/revert", label: "Promotion History", icon: Undo2 },
-            { path: "/students/results-history", label: "Results History", icon: History },
+            { path: "/students/promotion-rules", label: "Promotion rules", icon: SlidersHorizontal },
+            { path: "/students/revert", label: "Promotion history", icon: Undo2 },
+            { path: "/students/results-history", label: "Results history", icon: History },
             { path: "/fees", label: "Fees", icon: Wallet },
         ],
     },
@@ -22,7 +22,7 @@ export const navGroups = [
         label: "Academics",
         items: [
             { path: "/academic-setup", label: "Setup", icon: Settings },
-            { path: "/upload-scores", label: "Upload Scores", icon: Upload },
+            { path: "/upload-scores", label: "Upload scores", icon: Upload },
             { path: "/results-manager", label: "Results", icon: ClipboardList },
             { path: "/broadsheet", label: "Broadsheet", icon: Table2 },
             { path: "/behavioral", label: "Behavioral", icon: HeartHandshake },
@@ -51,13 +51,13 @@ export function activeItem(pathname) {
 
 // Pages that are not in the menu.
 const EXTRA_TITLES = [
-    [/^\/students\/create$/, "Add Student"], [/^\/students\/\d+\/edit$/, "Edit Student"], [/^\/students\/bulk-upload$/, "Bulk Upload"],
-    [/^\/admins\/create$/, "Add Admin"], [/^\/admins\/\d+\/edit$/, "Edit Admin"],
-    [/^\/content\/create$/, "Add Content"], [/^\/content\/\d+\/edit$/, "Edit Content"],
-    [/^\/news\/create$/, "Add News"], [/^\/news\/\d+\/edit$/, "Edit News"],
-    [/^\/galleries\/create$/, "Add Gallery"], [/^\/galleries\/\d+\/edit$/, "Edit Gallery"],
-    [/^\/events\/new$/, "Add Event"], [/^\/events\/\d+\/edit$/, "Edit Event"],
-    [/^\/exam-results$/, "Import CBT Scores"], [/^\/ca-scores$/, "Upload CA Scores"], [/^\/profile$/, "My Profile"],
+    [/^\/students\/create$/, "Add student"], [/^\/students\/\d+\/edit$/, "Edit student"], [/^\/students\/bulk-upload$/, "Bulk upload students"],
+    [/^\/admins\/create$/, "Add admin"], [/^\/admins\/\d+\/edit$/, "Edit admin"],
+    [/^\/content\/create$/, "Add content"], [/^\/content\/\d+\/edit$/, "Edit content"],
+    [/^\/news\/create$/, "Add news"], [/^\/news\/\d+\/edit$/, "Edit news"],
+    [/^\/galleries\/create$/, "Add gallery"], [/^\/galleries\/\d+\/edit$/, "Edit gallery"],
+    [/^\/events\/new$/, "Add event"], [/^\/events\/\d+\/edit$/, "Edit event"],
+    [/^\/exam-results$/, "Import CBT scores"], [/^\/ca-scores$/, "Upload CA scores"], [/^\/profile$/, "My profile"],
 ];
 
 export function pageTitle(pathname) {

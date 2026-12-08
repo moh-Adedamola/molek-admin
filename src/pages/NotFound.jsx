@@ -8,10 +8,10 @@ export function NotFound() {
     <div className="min-h-screen bg-brand flex items-center justify-center p-4">
       <div className="text-center">
         <div className="text-9xl mb-4">🏫</div>
-        <h1 className="text-5xl font-bold text-white mb-2 font-poppins">Page Not Found</h1>
-        <p className="text-xl text-blue-100 mb-8">Lost in the halls? Let's get you back on track!</p>
+        <h1 className="text-5xl font-bold text-white mb-2 font-poppins">Page not found</h1>
+        <p className="text-xl text-blue-100 mb-8">This page doesn't exist or has moved.</p>
         <Button onClick={() => navigate("/")} className="text-lg">
-          Back to Dashboard 🏠
+          Back to dashboard
         </Button>
       </div>
     </div>

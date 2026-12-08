@@ -128,14 +128,14 @@ export function ContentForm({ defaultContentType = "image" }) {
   return (
     <div className="max-w-4xl mx-auto">
       <h1 className="text-2xl font-bold text-gray-900 mb-6">
-        {mode === "create" ? "Create New" : "Edit"} {isNewsType ? "News Article" : "Content"}
+        {mode === "create" ? "Add" : "Edit"} {isNewsType ? "news article" : "content"}
       </h1>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white rounded-2xl p-8 shadow-lg space-y-6">
           <div>
             <h3 className="text-xl font-bold text-gray-900 mb-4 pb-4 border-b-2 border-blue-500">
-              Basic Information
+              Details
             </h3>
             <div className="space-y-4">
               <Input
@@ -146,7 +146,7 @@ export function ContentForm({ defaultContentType = "image" }) {
               />
               <div>
                 <label className="block font-semibold text-gray-700 mb-2">
-                  {isNewsType ? "Article Body" : "Description"}
+                  {isNewsType ? "Article text" : "Description"}
                 </label>
                 <RichTextEditor
                   value={formData.description}
@@ -162,7 +162,7 @@ export function ContentForm({ defaultContentType = "image" }) {
           {defaultContentType === "image" && (
             <div>
               <h3 className="text-xl font-bold text-gray-900 mb-4 pb-4 border-b-2 border-blue-500">
-                Content Type
+                Type
               </h3>
               <div className="flex gap-4">
                 <label className="flex items-center gap-2 cursor-pointer">

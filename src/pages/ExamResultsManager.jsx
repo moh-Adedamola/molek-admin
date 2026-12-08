@@ -127,7 +127,7 @@ export function ExamResultsManager() {
                 body: JSON.stringify({ session: parseInt(filters.session), term: parseInt(filters.term), class_level: filters.class_level ? parseInt(filters.class_level) : null })
             });
             const data = await response.json();
-            if (response.ok) { setMessage({ type: 'success', text: `Recalculated! ${data.totals_fixed || 0} scores updated, ${data.subjects_processed || 0} subjects processed.` }); fetchResults(); }
+            if (response.ok) { setMessage({ type: 'success', text: `Totals rechecked: ${data.totals_fixed || 0} scores corrected across ${data.subjects_processed || 0} subjects.` }); fetchResults(); }
             else { setMessage({ type: 'error', text: data.error || 'Recalculation failed.' }); }
         } catch { setMessage({ type: 'error', text: 'Could not recalculate. Check your connection.' }); }
         finally { setLoading(false); }
@@ -169,17 +169,17 @@ export function ExamResultsManager() {
             {/* Header */}
             <div className="flex justify-between items-center flex-wrap gap-3">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900">Results Manager</h1>
-                    <p className="text-sm text-gray-500 mt-0.5">View and manage student exam results</p>
+                    <h1 className="text-2xl font-bold text-gray-900">Results</h1>
+                    <p className="text-sm text-gray-500 mt-0.5">Find, check and correct scores. Choose a class and subject, then press Search.</p>
                 </div>
                 <div className="flex gap-2">
                     <button onClick={handleRecalculate} disabled={loading}
                         className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-purple-700 bg-purple-50 border border-purple-200 rounded-lg hover:bg-purple-100 disabled:opacity-50 transition-colors">
-                        <RefreshCw size={14} /> Recalculate
+                        <RefreshCw size={14} /> Recalculate totals
                     </button>
                     <button onClick={() => { setNewResult({ student: '', subject: '', session: filters.session, term: filters.term, ca1_score: '', ca2_score: '', obj_score: '', theory_score: '' }); setShowAddModal(true); }}
                         className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors">
-                        <Plus size={14} /> Add Result
+                        <Plus size={14} /> Add result
                     </button>
                 </div>
             </div>
@@ -256,11 +256,11 @@ export function ExamResultsManager() {
                                     <th className="text-center py-3 px-2 font-medium text-gray-600">Theory</th>
                                     <th className="text-center py-3 px-2 font-medium text-gray-900">Total</th>
                                     <th className="text-center py-3 px-2 font-medium text-gray-600">Grade</th>
-                                    <th className="text-center py-3 px-2 font-medium text-gray-600">Pos</th>
-                                    <th className="text-center py-3 px-2 font-medium text-blue-600 bg-blue-50/60">1st</th>
-                                    <th className="text-center py-3 px-2 font-medium text-blue-600 bg-blue-50/60">2nd</th>
-                                    <th className="text-center py-3 px-2 font-medium text-blue-600 bg-blue-50/60">3rd</th>
-                                    <th className="text-center py-3 px-2 font-medium text-blue-600 bg-blue-50/60">Cum</th>
+                                    <th className="text-center py-3 px-2 font-medium text-gray-600">Position</th>
+                                    <th className="text-center py-3 px-2 font-medium text-blue-600 bg-blue-50/60">1st term</th>
+                                    <th className="text-center py-3 px-2 font-medium text-blue-600 bg-blue-50/60">2nd term</th>
+                                    <th className="text-center py-3 px-2 font-medium text-blue-600 bg-blue-50/60">3rd term</th>
+                                    <th className="text-center py-3 px-2 font-medium text-blue-600 bg-blue-50/60" title="Average of the terms this student sat">Session average</th>
                                     <th className="text-center py-3 px-2 font-medium text-gray-600 w-20"></th>
                                 </tr>
                             </thead>
@@ -328,7 +328,7 @@ export function ExamResultsManager() {
 
             {/* Add Modal */}
             {showAddModal && (
-                <Modal title="Add Result" onClose={() => setShowAddModal(false)}>
+                <Modal title="Add result" onClose={() => setShowAddModal(false)}>
                     <form onSubmit={handleAddResult} className="space-y-4">
                         <div className="grid grid-cols-2 gap-3">
                             <div>
@@ -367,7 +367,7 @@ export function ExamResultsManager() {
 
             {/* Edit Modal */}
             {showEditModal && editingResult && (
-                <Modal title="Edit Result" onClose={() => setShowEditModal(false)}>
+                <Modal title="Edit result" onClose={() => setShowEditModal(false)}>
                     <form onSubmit={handleUpdateResult} className="space-y-4">
                         <div className="bg-gray-50 p-3 rounded-lg text-sm text-gray-600">
                             <p><span className="font-medium">Student:</span> {editingResult.student_name || editingResult.admission_number}</p>

@@ -310,7 +310,7 @@ export function StudentForm() {
                 </div>
             </Modal>
             <h1 className="text-2xl font-bold text-gray-900 mb-6">
-                {mode === "create" ? "Add New Student" : "Edit Student"}
+                {mode === "create" ? "Add student" : "Edit student"}
             </h1>
 
             {error && (
@@ -320,31 +320,31 @@ export function StudentForm() {
             )}
 
             <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-lg space-y-6">
-                {/* Student Information */}
+                {/* Student details */}
                 <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-4 pb-4 border-b-2 border-blue-500">
-                         Student Information
+                         Student details
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Input
-                            label="First Name"
+                            label="First name"
                             value={formData.first_name}
                             onChange={(e) => setFormData({ ...formData, first_name: e.target.value })}
                             required
                         />
                         <Input
-                            label="Middle Name"
+                            label="Middle name"
                             value={formData.middle_name}
                             onChange={(e) => setFormData({ ...formData, middle_name: e.target.value })}
                         />
                         <Input
-                            label="Last Name"
+                            label="Last name"
                             value={formData.last_name}
                             onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
                             required
                         />
                         <Input
-                            label="Date of Birth"
+                            label="Date of birth"
                             type="date"
                             value={formData.date_of_birth}
                             onChange={(e) => setFormData({ ...formData, date_of_birth: e.target.value })}
@@ -357,17 +357,17 @@ export function StudentForm() {
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         />
                         <Input
-                            label="Phone Number"
+                            label="Phone number"
                             value={formData.phone_number}
                             onChange={(e) => setFormData({ ...formData, phone_number: e.target.value })}
                         />
                     </div>
                 </div>
 
-                {/* Personal Details */}
+                {/* Personal details */}
                 <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-4 pb-4 border-b-2 border-blue-500">
-                         Personal Details
+                         Personal details
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
@@ -396,12 +396,12 @@ export function StudentForm() {
                             </div>
                         </div>
                         <Input
-                            label="State of Origin"
+                            label="State of origin"
                             value={formData.state_of_origin}
                             onChange={(e) => setFormData({ ...formData, state_of_origin: e.target.value })}
                         />
                         <Input
-                            label="Local Government Area"
+                            label="Local government area"
                             value={formData.local_govt_area}
                             onChange={(e) => setFormData({ ...formData, local_govt_area: e.target.value })}
                         />
@@ -411,10 +411,10 @@ export function StudentForm() {
                             onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                         />
 
-                        {/* Passport Photo Upload */}
+                        {/* Passport photo Upload */}
                         <div className="md:col-span-2">
                             <label className="block font-semibold text-gray-700 mb-2">
-                                Passport Photo
+                                Passport photo
                             </label>
                             <div className="flex items-start gap-4">
                                 {/* Current/Preview Image */}
@@ -453,23 +453,23 @@ export function StudentForm() {
                     </div>
                 </div>
 
-                {/* Academic Information */}
+                {/* Class and session */}
                 <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-4 pb-4 border-b-2 border-blue-500">
-                         Academic Information
+                         Class and session
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label className="block font-semibold text-gray-700 mb-2">
-                                Class Level <span className="text-red-500">*</span>
+                                Class <span className="text-red-500">*</span>
                             </label>
-                            <select aria-label="Class Level"
+                            <select aria-label="Class"
                                 value={formData.class_level}
                                 onChange={(e) => setFormData({ ...formData, class_level: e.target.value })}
                                 className="w-full px-4 py-3 rounded-xl border-2 border-gray-200"
                                 required
                             >
-                                <option value="">Select Class</option>
+                                <option value="">Select class</option>
                                 {classLevels.map((cls) => (
                                     <option key={cls.id} value={cls.id}>
                                         {cls.name}
@@ -479,15 +479,15 @@ export function StudentForm() {
                         </div>
                         <div>
                             <label className="block font-semibold text-gray-700 mb-2">
-                                Enrollment Session <span className="text-red-500">*</span>
+                                Session they joined <span className="text-red-500">*</span>
                             </label>
-                            <select aria-label="Enrollment Session"
+                            <select aria-label="Session they joined"
                                 value={formData.enrollment_session}
                                 onChange={(e) => setFormData({ ...formData, enrollment_session: e.target.value })}
                                 className="w-full px-4 py-3 rounded-xl border-2 border-gray-200"
                                 required
                             >
-                                <option value="">Select Session</option>
+                                <option value="">Select session</option>
                                 {academicSessions.map((session) => (
                                     <option key={session.id} value={session.id}>
                                         {session.name} {session.is_current && '(Current)'}
@@ -507,7 +507,7 @@ export function StudentForm() {
                     {subjects.length > 0 && (
                         <div className="mt-4">
                             <label className="block font-semibold text-gray-700 mb-2">
-                                Subjects (Optional)
+                                Subjects (optional)
                             </label>
                             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 p-4 border-2 border-gray-200 rounded-xl max-h-48 overflow-y-auto">
                                 {subjects.map((subject) => (
@@ -529,7 +529,7 @@ export function StudentForm() {
                 {/* Parent/Guardian Information */}
                 <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-4 pb-4 border-b-2 border-blue-500">
-                        ‍‍ Parent/Guardian Information
+                        Parent or guardian
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Input
@@ -561,7 +561,7 @@ export function StudentForm() {
                                 onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
                                 className="w-5 h-5 rounded"
                             />
-                            <span className="font-semibold text-gray-700">Active Student</span>
+                            <span className="font-semibold text-gray-700">Active student</span>
                         </label>
                     </div>
                 )}

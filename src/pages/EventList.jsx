@@ -72,13 +72,13 @@ export function EventList() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <CalendarDays size={26} /> Events
+          <h1 className="text-2xl font-bold text-gray-900">
+            Events
           </h1>
           <p className="text-sm text-gray-500 mt-0.5">Post school events visible to students and visitors</p>
         </div>
         <Button onClick={() => navigate("/events/new")}>
-          <Plus size={16} className="mr-1" /> New Event
+          <Plus size={16} className="mr-1" /> Add event
         </Button>
       </div>
 
@@ -109,7 +109,7 @@ export function EventList() {
       ) : events.length === 0 ? (
         <div className="text-center py-12 text-gray-500 bg-white rounded-xl border border-gray-200">
           <CalendarDays size={48} className="mx-auto text-gray-300 mb-3" />
-          <p className="text-sm">No events found. Click "New Event" to add one.</p>
+          <p className="text-sm">No events found. Click "Add event" to add one.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

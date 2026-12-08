@@ -138,8 +138,8 @@ export function CAScoreUpload() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-gray-900">CA Score Upload (CA1 + CA2)</h1>
-                <p className="text-gray-600 mt-1">Upload Continuous Assessment scores: CA1 (15) + CA2 (15) = 30 marks</p>
+                <h1 className="text-2xl font-bold text-gray-900">Upload CA scores</h1>
+                <p className="text-gray-600 mt-1">Use this only for class tests. CA1 is out of 15 and CA2 is out of 15. To upload everything at once, use Upload scores.</p>
             </div>
 
             {alert && (
@@ -156,7 +156,7 @@ export function CAScoreUpload() {
             <div className="bg-white rounded-2xl shadow-lg p-6">
                 {/* Score Structure */}
                 <div className="bg-blue-50 rounded-xl p-4 border-2 border-blue-200 mb-6">
-                    <h3 className="font-semibold text-blue-900 mb-2"> Nigerian School Grading Structure</h3>
+                    <h3 className="font-semibold text-blue-900 mb-2"> How the 100 marks are split</h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
                         <div className="bg-white/50 p-2 rounded text-center border-2 border-blue-400">
                             <div className="font-bold">CA1</div><div>15 marks</div>
@@ -174,10 +174,10 @@ export function CAScoreUpload() {
                 {/* Session/Term */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label className="block font-semibold text-gray-700 mb-2">Academic Session *</label>
-                        <select aria-label="Academic Session" value={formData.sessionId} onChange={(e) => setFormData({ ...formData, sessionId: e.target.value, termId: '' })}
+                        <label className="block font-semibold text-gray-700 mb-2">Session *</label>
+                        <select aria-label="Session" value={formData.sessionId} onChange={(e) => setFormData({ ...formData, sessionId: e.target.value, termId: '' })}
                             className="w-full px-4 py-3 rounded-xl border-2 border-gray-200">
-                            <option value="">Select Session</option>
+                            <option value="">Select session</option>
                             {sessions.map(s => <option key={s.id} value={s.id}>{s.name}{(s.is_current || s.is_active) ? ' (Current)' : ''}</option>)}
                         </select>
                     </div>
@@ -185,7 +185,7 @@ export function CAScoreUpload() {
                         <label className="block font-semibold text-gray-700 mb-2">Term *</label>
                         <select aria-label="Term" value={formData.termId} onChange={(e) => setFormData({ ...formData, termId: e.target.value })}
                             className="w-full px-4 py-3 rounded-xl border-2 border-gray-200" disabled={!formData.sessionId}>
-                            <option value="">Select Term</option>
+                            <option value="">Select term</option>
                             {terms.map(t => <option key={t.id} value={t.id}>{t.name}{(t.is_current || t.is_active) ? ' (Current)' : ''}</option>)}
                         </select>
                     </div>
@@ -193,15 +193,15 @@ export function CAScoreUpload() {
 
                 {/* Template Download with Class Filter */}
                 <div className="bg-green-50 rounded-xl p-4 border-2 border-green-200 mb-6">
-                    <h3 className="font-semibold text-green-900 mb-3"> Download Template (Pre-filled with Students)</h3>
+                    <h3 className="font-semibold text-green-900 mb-3"> Download a template with your students already listed</h3>
                     <div className="flex flex-col sm:flex-row gap-3">
                         <select aria-label="Class" value={templateClass} onChange={(e) => setTemplateClass(e.target.value)}
                             className="flex-1 px-4 py-3 rounded-xl border-2 border-green-300">
-                            <option value="">Select Class</option>
+                            <option value="">Select class</option>
                             {classLevels.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                         </select>
                         <Button variant="outline" onClick={downloadTemplate} disabled={downloadingTemplate || !templateClass}>
-                            {downloadingTemplate ? ' Generating...' : ' Download Template'}
+                            {downloadingTemplate ? ' Generating...' : ' Download template'}
                         </Button>
                     </div>
                     <p className="text-xs text-green-800 mt-2">
@@ -211,7 +211,7 @@ export function CAScoreUpload() {
 
                 {/* CSV Format */}
                 <div className="bg-gray-50 rounded-xl p-4 mb-6">
-                    <h3 className="font-semibold text-gray-900 mb-2"> CSV Format</h3>
+                    <h3 className="font-semibold text-gray-900 mb-2"> CSV columns</h3>
                     <code className="text-sm block bg-gray-100 p-3 rounded font-mono">admission_number,student_name,subject,ca1_score,ca2_score</code>
                     <div className="text-sm text-gray-600 mt-3 space-y-1">
                         <p>• <strong>admission_number:</strong> e.g., MOL/2026/001</p>
@@ -250,7 +250,7 @@ export function CAScoreUpload() {
             {/* Results */}
             {result && (
                 <div className="bg-white rounded-2xl shadow-lg p-6">
-                    <h2 className="text-xl font-bold text-gray-900 mb-4">Upload Result</h2>
+                    <h2 className="text-xl font-bold text-gray-900 mb-4">Upload result</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                         <div className="bg-green-50 p-4 rounded-xl text-center border-2 border-green-200">
                             <p className="text-sm text-green-600">Created</p>
@@ -261,7 +261,7 @@ export function CAScoreUpload() {
                             <p className="text-2xl font-bold text-blue-700">{result.updated || 0}</p>
                         </div>
                         <div className="bg-purple-50 p-4 rounded-xl text-center border-2 border-purple-200">
-                            <p className="text-sm text-purple-600">Subjects Created</p>
+                            <p className="text-sm text-purple-600">Subjects created</p>
                             <p className="text-2xl font-bold text-purple-700">{result.subjects_created || 0}</p>
                         </div>
                         <div className="bg-red-50 p-4 rounded-xl text-center border-2 border-red-200">

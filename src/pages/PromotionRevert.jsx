@@ -52,7 +52,7 @@ export function PromotionRevert() {
     return (
         <div className="p-6 max-w-5xl mx-auto">
             <div className="mb-6">
-                <h1 className="text-2xl font-bold text-gray-900">Promotion History</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Promotion history</h1>
                 <p className="text-gray-600 mt-1">
                     Every promotion is recorded here. Press <strong>Undo</strong> to reverse one
                     exactly — the same students go back to their previous class and session.

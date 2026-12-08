@@ -91,7 +91,7 @@ export function GalleryEdit() {
     };
 
     if (loadError) {
-        return <div className="max-w-3xl mx-auto"><p role="alert" className="text-red-700 font-semibold">Could not load this album. Go back and try again.</p></div>;
+        return <div className="max-w-3xl mx-auto"><p role="alert" className="text-red-700 font-semibold">Could not load this gallery. Go back and try again.</p></div>;
     }
     if (!gallery) return <p role="status" className="py-16 text-center text-gray-600">Loading…</p>;
 
@@ -100,7 +100,7 @@ export function GalleryEdit() {
             <button type="button" onClick={() => navigate("/galleries")} className="inline-flex items-center gap-2 text-blue-700 font-semibold hover:underline">
                 <ArrowLeft size={18} aria-hidden="true" /> Back to galleries
             </button>
-            <h1 className="text-2xl font-bold text-gray-900">Edit album</h1>
+            <h1 className="text-2xl font-bold text-gray-900">Edit gallery</h1>
 
             <form onSubmit={saveDetails} className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
                 <div>

@@ -1,6 +1,6 @@
 import { useState, useEffect, Fragment } from 'react';
 import { broadsheetAPI, academicSessionsAPI, termsAPI, classLevelsAPI } from '../api/endpoints';
-import { RefreshCw, Printer, Download, Table2 } from 'lucide-react';
+import { RefreshCw, Printer, Download } from 'lucide-react';
 
 /**
  * Cumulative Broadsheet — mirrors the school's manual sheet:
@@ -101,7 +101,7 @@ export function Broadsheet() {
             ['No. Failed', sheet.stats.failed],
             ['No. Examined', sheet.stats.examined],
             ['% Passed', `${sheet.stats.percent_passed}%`],
-            ['Pass Mark', `${sheet.pass_mark}%`],
+            ['Pass mark', `${sheet.pass_mark}%`],
         ];
         const esc = (v) => {
             const s = String(v);
@@ -132,9 +132,7 @@ export function Broadsheet() {
             `}</style>
 
             <div className="flex items-center justify-between flex-wrap gap-2">
-                <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                    <Table2 className="w-6 h-6 text-emerald-600" /> Broadsheet
-                </h1>
+                <h1 className="text-2xl font-bold text-gray-900">Broadsheet</h1>
                 {sheet && (
                     <div className="flex gap-2">
                         <button onClick={exportCSV}
@@ -183,7 +181,7 @@ export function Broadsheet() {
                         <button onClick={loadSheet} disabled={loading}
                             className="w-full flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg bg-emerald-700 text-white hover:bg-emerald-700 disabled:opacity-50">
                             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-                            {loading ? 'Loading…' : 'Load Broadsheet'}
+                            {loading ? 'Loading…' : 'Load broadsheet'}
                         </button>
                     </div>
                 </div>
@@ -266,13 +264,13 @@ export function Broadsheet() {
                     {/* Footer stats — matches the manual sheet */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 border-t text-sm">
                         <div className="bg-emerald-50 rounded-lg px-3 py-2">
-                            <span className="text-gray-600">No. Passed:</span> <span className="font-bold text-emerald-700">{sheet.stats.passed}</span>
+                            <span className="text-gray-600">Passed:</span> <span className="font-bold text-emerald-700">{sheet.stats.passed}</span>
                         </div>
                         <div className="bg-red-50 rounded-lg px-3 py-2">
-                            <span className="text-gray-600">No. Failed:</span> <span className="font-bold text-red-700">{sheet.stats.failed}</span>
+                            <span className="text-gray-600">Failed:</span> <span className="font-bold text-red-700">{sheet.stats.failed}</span>
                         </div>
                         <div className="bg-gray-50 rounded-lg px-3 py-2">
-                            <span className="text-gray-600">No. Examined:</span> <span className="font-bold text-gray-800">{sheet.stats.examined}</span>
+                            <span className="text-gray-600">Students examined:</span> <span className="font-bold text-gray-800">{sheet.stats.examined}</span>
                         </div>
                         <div className="bg-emerald-50 rounded-lg px-3 py-2">
                             <span className="text-gray-600">% Passed:</span> <span className="font-bold text-emerald-700">{sheet.stats.percent_passed}%</span>

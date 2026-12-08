@@ -96,7 +96,7 @@ export function AdminForm() {
   return (
     <div className="max-w-2xl mx-auto">
       <h1 className="text-2xl font-bold text-gray-900 mb-6">
-        {mode === "create" ? "Create New Admin" : "Edit Admin"}
+        {mode === "create" ? "Add admin" : "Edit admin"}
       </h1>
 
       {error && (
@@ -109,7 +109,7 @@ export function AdminForm() {
         {/* Personal Info */}
         <div>
           <h3 className="text-xl font-bold text-gray-900 mb-4 pb-4 border-b-2 border-blue-500">
-            Personal Information
+            Personal details
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Input
@@ -127,19 +127,19 @@ export function AdminForm() {
               required
             />
             <Input
-              label="First Name"
+              label="First name"
               value={formData.first_name}
               onChange={(e) => setFormData({ ...formData, first_name: e.target.value })}
               required
             />
             <Input
-              label="Last Name"
+              label="Last name"
               value={formData.last_name}
               onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
               required
             />
             <Input
-              label="Phone Number"
+              label="Phone number"
               value={formData.phone_number}
               onChange={(e) => setFormData({ ...formData, phone_number: e.target.value })}
             />
@@ -165,7 +165,7 @@ export function AdminForm() {
         {/* Additional Info */}
         <div>
           <h3 className="text-xl font-bold text-gray-900 mb-4 pb-4 border-b-2 border-blue-500">
-            Additional Information
+            Other details
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -214,12 +214,12 @@ export function AdminForm() {
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
             />
             <Input
-              label="State of Origin"
+              label="State of origin"
               value={formData.state_of_origin}
               onChange={(e) => setFormData({ ...formData, state_of_origin: e.target.value })}
             />
             <Input
-              label="Local Government Area"
+              label="Local government area"
               value={formData.local_govt_area}
               onChange={(e) => setFormData({ ...formData, local_govt_area: e.target.value })}
             />
@@ -228,7 +228,7 @@ export function AdminForm() {
 
         <div className="flex gap-4 pt-6">
           <Button type="submit" loading={loading} className="flex-1">
-            {mode === "create" ? "Create Admin" : "Update Admin"} 
+            {mode === "create" ? "Add admin" : "Save changes"} 
           </Button>
           <Button type="button" variant="secondary" onClick={() => navigate("/admins")} className="flex-1">
             Cancel

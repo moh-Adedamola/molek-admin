@@ -194,8 +194,8 @@ export function StudentsList() {
                 <div className="flex flex-wrap gap-2">
                     <Button variant="secondary" onClick={handleExportCSV}>Export CSV {selectedClassName ? `(${selectedClassName})` : ''}</Button>
                     <Button variant="secondary" onClick={handleExportForCBT}>Export for CBT {selectedClassName ? `(${selectedClassName})` : ''}</Button>
-                    <Button variant="secondary" onClick={() => navigate("/students/bulk-upload")}>Bulk Upload</Button>
-                    <Button onClick={() => navigate("/students/create")}>Add Student</Button>
+                    <Button variant="secondary" onClick={() => navigate("/students/bulk-upload")}>Bulk upload</Button>
+                    <Button onClick={() => navigate("/students/create")}>Add student</Button>
                 </div>
             </div>
 
@@ -209,20 +209,20 @@ export function StudentsList() {
             <div className="flex flex-col md:flex-row gap-3 items-start">
                 <Input placeholder="Search students..." value={search} onChange={(e) => setSearch(e.target.value)} className="flex-1" />
                 <select aria-label="Filter by class" value={classFilter} onChange={(e) => setClassFilter(e.target.value)} className="px-4 py-3 rounded-xl border-2 border-gray-200">
-                    <option value="all">All Classes</option>
+                    <option value="all">All classes</option>
                     {classLevels.map((cls) => <option key={cls.id} value={cls.id}>{cls.name}</option>)}
                 </select>
                 <select aria-label="Status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-4 py-3 rounded-xl border-2 border-gray-200">
-                    <option value="all">All Status</option>
+                    <option value="all">All status</option>
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
                 </select>
                 {classFilter !== "all" && (
                     <div className="flex gap-2">
                         <button onClick={() => setActivateModal({ isOpen: true, action: 'activate' })}
-                            className="px-4 py-3 rounded-xl border-2 border-green-300 bg-green-50 text-green-700 text-sm font-medium hover:bg-green-100">Activate All {selectedClassName}</button>
+                            className="px-4 py-3 rounded-xl border-2 border-green-300 bg-green-50 text-green-700 text-sm font-medium hover:bg-green-100">Activate all {selectedClassName}</button>
                         <button onClick={() => setActivateModal({ isOpen: true, action: 'deactivate' })}
-                            className="px-4 py-3 rounded-xl border-2 border-red-300 bg-red-50 text-red-700 text-sm font-medium hover:bg-red-100">Deactivate All</button>
+                            className="px-4 py-3 rounded-xl border-2 border-red-300 bg-red-50 text-red-700 text-sm font-medium hover:bg-red-100">Deactivate all</button>
                     </div>
                 )}
             </div>
@@ -231,9 +231,9 @@ export function StudentsList() {
                 <div className="flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-xl">
                     <span className="text-sm font-medium text-blue-800">{selectedIds.length} selected</span>
                     <button onClick={() => setBulkDeleteModal({ isOpen: true, permanent: false })}
-                        className="px-3 py-1.5 text-sm font-medium bg-orange-100 text-orange-700 border border-orange-300 rounded-lg hover:bg-orange-200">Deactivate Selected</button>
+                        className="px-3 py-1.5 text-sm font-medium bg-orange-100 text-orange-700 border border-orange-300 rounded-lg hover:bg-orange-200">Deactivate selected</button>
                     <button onClick={() => setBulkDeleteModal({ isOpen: true, permanent: true })}
-                        className="px-3 py-1.5 text-sm font-medium bg-red-100 text-red-700 border border-red-300 rounded-lg hover:bg-red-200">Delete Permanently</button>
+                        className="px-3 py-1.5 text-sm font-medium bg-red-100 text-red-700 border border-red-300 rounded-lg hover:bg-red-200">Delete permanently</button>
                     <button onClick={() => setSelectedIds([])} className="px-3 py-1.5 text-sm text-gray-600 hover:text-gray-800">Clear</button>
                 </div>
             )}
@@ -294,7 +294,7 @@ export function StudentsList() {
                 title={bulkDeleteModal.permanent ? `Permanently delete ${selectedIds.length} students?` : `Deactivate ${selectedIds.length} students?`}
                 onClose={() => setBulkDeleteModal({ isOpen: false, permanent: false })}
                 actions={[{ label: "Cancel", onClick: () => setBulkDeleteModal({ isOpen: false, permanent: false }) },
-                    { label: bulkDeleteModal.permanent ? "Delete Permanently" : "Deactivate", variant: "danger", onClick: () => handleBulkDelete(bulkDeleteModal.permanent) }]}>
+                    { label: bulkDeleteModal.permanent ? "Delete permanently" : "Deactivate", variant: "danger", onClick: () => handleBulkDelete(bulkDeleteModal.permanent) }]}>
                 <p className="text-gray-600">{bulkDeleteModal.permanent ? `This will permanently remove ${selectedIds.length} students. This cannot be undone.` : `This will deactivate ${selectedIds.length} students.`}</p>
             </Modal>
 
@@ -302,7 +302,7 @@ export function StudentsList() {
                 title={activateModal.action === 'activate' ? `Activate all ${selectedClassName}?` : `Deactivate all ${selectedClassName}?`}
                 onClose={() => setActivateModal({ isOpen: false, action: 'activate' })}
                 actions={[{ label: "Cancel", onClick: () => setActivateModal({ isOpen: false, action: 'activate' }) },
-                    { label: activateModal.action === 'activate' ? "Activate All" : "Deactivate All", variant: activateModal.action === 'activate' ? undefined : "danger", onClick: () => handleBulkActivate(activateModal.action === 'activate') }]}>
+                    { label: activateModal.action === 'activate' ? "Activate all" : "Deactivate all", variant: activateModal.action === 'activate' ? undefined : "danger", onClick: () => handleBulkActivate(activateModal.action === 'activate') }]}>
                 <p className="text-gray-600">{activateModal.action === 'activate' ? `All students in ${selectedClassName} will be activated.` : `All students in ${selectedClassName} will be deactivated.`}</p>
             </Modal>
         </div>

@@ -149,8 +149,9 @@ export function StudentBulkUpload() {
     return (
         <div className="max-w-4xl mx-auto">
             <h1 className="text-2xl font-bold text-gray-900 mb-6">
-                Bulk Upload Students
+                Bulk upload students
             </h1>
+            <p className="text-sm text-gray-600 -mt-4 mb-6">Add many students at once from a spreadsheet saved as CSV. Download the template, fill one row per student, then upload it.</p>
 
             {error && (
                 <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg">
@@ -203,13 +204,13 @@ export function StudentBulkUpload() {
                 {/* Upload Form */}
                 <div className="bg-white rounded-2xl p-8 shadow-lg">
                     <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                         Upload CSV File
+                         Upload the CSV file
                     </h2>
 
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div>
                             <label className="block font-semibold text-gray-700 mb-2">
-                                Select CSV File <span className="text-red-500">*</span>
+                                CSV file <span className="text-red-500">*</span>
                             </label>
                             <input
                                 id="csv-file"
@@ -281,7 +282,7 @@ export function StudentBulkUpload() {
                                 disabled={!file || loading || blocked}
                                 className="flex-1"
                             >
-                                {loading ? `Uploading... ${uploadProgress}%` : check && !checking ? `Upload ${sendIdx.length} student${sendIdx.length === 1 ? '' : 's'}` : 'Upload Students '}
+                                {loading ? `Uploading... ${uploadProgress}%` : check && !checking ? `Upload ${sendIdx.length} student${sendIdx.length === 1 ? '' : 's'}` : 'Upload students'}
                             </Button>
                             <Button
                                 type="button"
@@ -304,7 +305,7 @@ export function StudentBulkUpload() {
 
                     <div className="space-y-4 text-gray-700">
                         <div>
-                            <h3 className="font-bold mb-2"> Required CSV Columns:</h3>
+                            <h3 className="font-bold mb-2"> CSV columns</h3>
                             <ul className="list-disc list-inside space-y-1 text-sm">
                                 <li>first_name (required)</li>
                                 <li>middle_name (optional)</li>
@@ -324,9 +325,9 @@ export function StudentBulkUpload() {
                         </div>
 
                         <div className="bg-yellow-50 p-3 rounded-lg">
-                            <h3 className="font-bold mb-2 text-yellow-800"> Important Notes:</h3>
+                            <h3 className="font-bold mb-2 text-yellow-800"> Before you upload</h3>
                             <ul className="list-disc list-inside space-y-1 text-sm text-yellow-700">
-                                <li>First row MUST be column headers</li>
+                                <li>The first row must be the column headings</li>
                                 <li><strong>DO NOT</strong> include admission_number (auto-generated)</li>
                                 <li>Class levels must exist in system (JSS1-JSS3, SS1-SS3)</li>
                                 <li>Date format: YYYY-MM-DD (e.g., 2010-05-15) is safest. DD/MM/YYYY also works; dates that could be read two ways are checked before upload</li>
@@ -342,17 +343,17 @@ export function StudentBulkUpload() {
                             disabled={loading}
                             className="w-full"
                         >
-                             Download Template
+                             Download template
                         </Button>
                     </div>
                 </div>
             </div>
 
-            {/* Upload Results */}
+            {/* Upload results */}
             {uploadResults && (
                 <div className="mt-6 bg-white rounded-2xl p-8 shadow-lg">
                     <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                         Upload Results
+                         Upload results
                     </h2>
 
                     {uploadResults.created !== undefined && (
@@ -382,7 +383,7 @@ export function StudentBulkUpload() {
                     {uploadResults.created_students && uploadResults.created_students.length > 0 && (
                         <div className="mb-6">
                             <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                                 Created Students - Save These Credentials!
+                                 Students added. Save these sign-in details now; they will not be shown again.
                                 <span className="text-sm font-normal text-red-600">
                                     (Passwords shown only once!)
                                 </span>
@@ -404,7 +405,7 @@ export function StudentBulkUpload() {
                                                 <span className="text-gray-900">{student.full_name}</span>
                                             </div>
                                             <div>
-                                                <span className="font-semibold text-gray-700">Admission No:</span>{' '}
+                                                <span className="font-semibold text-gray-700">Admission no:</span>{' '}
                                                 <span className="text-blue-700 font-mono font-bold">{student.admission_number}</span>
                                             </div>
                                             <div>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { behavioralAPI, classLevelsAPI, academicSessionsAPI, termsAPI } from "../api/endpoints";
 import { Button } from "../components/ui/Button";
-import { HeartHandshake, Download, Upload } from "lucide-react";
+import { Download, Upload } from "lucide-react";
 
 export function BehavioralManager() {
     const [classLevels, setClassLevels] = useState([]);
@@ -116,8 +116,8 @@ export function BehavioralManager() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2"><HeartHandshake size={26} /> Behavioral Assessments</h1>
-                <p className="text-sm text-gray-500 mt-0.5">Manage student behavioral ratings per term</p>
+                <h1 className="text-2xl font-bold text-gray-900">Behavioral</h1>
+                <p className="text-sm text-gray-600 mt-1">Rate each student's conduct for a term: punctuality, neatness, attendance and more.</p>
             </div>
 
             {message && (
@@ -145,7 +145,7 @@ export function BehavioralManager() {
                 <div>
                     <label className="text-sm font-medium text-gray-700">Class</label>
                     <select aria-label="Class" value={classFilter} onChange={(e) => setClassFilter(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg border-2 border-gray-200">
-                        <option value="all">All Classes</option>
+                        <option value="all">All classes</option>
                         {classLevels.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                 </div>
@@ -159,7 +159,7 @@ export function BehavioralManager() {
                 </h3>
                 <p className="text-sm text-gray-600 mb-3">CSV pre-filled with student names and admission numbers. Existing assessments for this session/term will be pre-filled too. Rate each attribute 1-5 (5=Excellent, 1=Weak).</p>
                 <Button onClick={handleDownloadTemplate} disabled={downloading || !sessionId || !termId}>
-                    <Download size={16} className="mr-1" /> {downloading ? 'Preparing...' : 'Download Template'}
+                    <Download size={16} className="mr-1" /> {downloading ? 'Preparing...' : 'Download template'}
                 </Button>
             </div>
 
@@ -183,12 +183,12 @@ export function BehavioralManager() {
             {/* Upload result */}
             {uploadResult && (
                 <div className="bg-white rounded-xl border border-gray-200 p-5">
-                    <h3 className="font-semibold text-gray-900 mb-3">Upload Result</h3>
+                    <h3 className="font-semibold text-gray-900 mb-3">Upload result</h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-                        <div className="p-3 bg-gray-50 rounded-lg"><div className="text-xs text-gray-500">Total Rows</div><div className="text-xl font-bold">{uploadResult.total_rows}</div></div>
+                        <div className="p-3 bg-gray-50 rounded-lg"><div className="text-xs text-gray-500">Rows in file</div><div className="text-xl font-bold">{uploadResult.total_rows}</div></div>
                         <div className="p-3 bg-green-50 rounded-lg"><div className="text-xs text-green-600">Created</div><div className="text-xl font-bold text-green-700">{uploadResult.created}</div></div>
                         <div className="p-3 bg-blue-50 rounded-lg"><div className="text-xs text-blue-600">Updated</div><div className="text-xl font-bold text-blue-700">{uploadResult.updated}</div></div>
-                        <div className="p-3 bg-red-50 rounded-lg"><div className="text-xs text-red-600">Not Found</div><div className="text-xl font-bold text-red-700">{uploadResult.not_found?.length || 0}</div></div>
+                        <div className="p-3 bg-red-50 rounded-lg"><div className="text-xs text-red-600">Not found</div><div className="text-xl font-bold text-red-700">{uploadResult.not_found?.length || 0}</div></div>
                     </div>
                     {uploadResult.not_found?.length > 0 && (
                         <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs mt-3">
@@ -230,20 +230,20 @@ export function BehavioralManager() {
                             <thead>
                                 <tr className="bg-gray-50 text-sm text-gray-700">
                                     <th className="px-3 py-2 text-left">Student</th>
-                                    <th className="px-3 py-2 text-center" title="Punctuality">Pun</th>
-                                    <th className="px-3 py-2 text-center" title="Attendance">Att</th>
-                                    <th className="px-3 py-2 text-center" title="Carrying Out Assignment">Asg</th>
-                                    <th className="px-3 py-2 text-center" title="Neatness">Nea</th>
-                                    <th className="px-3 py-2 text-center" title="Politeness">Pol</th>
-                                    <th className="px-3 py-2 text-center" title="Honesty">Hon</th>
-                                    <th className="px-3 py-2 text-center" title="Self-control">SC</th>
-                                    <th className="px-3 py-2 text-center" title="Relationship">Rel</th>
-                                    <th className="px-3 py-2 text-center" title="Sense of Responsibility">SR</th>
-                                    <th className="px-3 py-2 text-center" title="Obedience">Obe</th>
-                                    <th className="px-3 py-2 text-center" title="Organizational Ability">Org</th>
-                                    <th className="px-3 py-2 text-center bg-blue-50" title="Times school opened this term">Days Open</th>
-                                    <th className="px-3 py-2 text-center bg-blue-50" title="Times student was present">Present</th>
-                                    <th className="px-3 py-2 text-center bg-blue-50" title="Public holidays">Hol</th>
+                                    <th className="px-3 py-2 text-center" title="Punctuality">Punctuality</th>
+                                    <th className="px-3 py-2 text-center" title="Attendance">Attendance</th>
+                                    <th className="px-3 py-2 text-center" title="Carrying Out Assignment">Assignments</th>
+                                    <th className="px-3 py-2 text-center" title="Neatness">Neatness</th>
+                                    <th className="px-3 py-2 text-center" title="Politeness">Politeness</th>
+                                    <th className="px-3 py-2 text-center" title="Honesty">Honesty</th>
+                                    <th className="px-3 py-2 text-center" title="Self-control">Self-control</th>
+                                    <th className="px-3 py-2 text-center" title="Relationship">Relationships</th>
+                                    <th className="px-3 py-2 text-center" title="Sense of Responsibility">Responsibility</th>
+                                    <th className="px-3 py-2 text-center" title="Obedience">Obedience</th>
+                                    <th className="px-3 py-2 text-center" title="Organizational Ability">Organisation</th>
+                                    <th className="px-3 py-2 text-center bg-blue-50" title="Times school opened this term">Days school opened</th>
+                                    <th className="px-3 py-2 text-center bg-blue-50" title="Times student was present">Days present</th>
+                                    <th className="px-3 py-2 text-center bg-blue-50" title="Public holidays">Public holidays</th>
                                     <th className="px-3 py-2 text-left min-w-[14rem]" title="Class teacher's comment (from the CSV), shown on the report card">Teacher comment</th>
                                 </tr>
                             </thead>

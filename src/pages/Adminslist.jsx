@@ -82,7 +82,7 @@ export function AdminsList() {
     { key: "email", label: "Email" },
     { 
       key: "full_name", 
-      label: "Full Name",
+      label: "Full name",
       render: (value, row) => `${row.first_name} ${row.last_name}`
     },
     {
@@ -124,9 +124,9 @@ export function AdminsList() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Admin Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Admins</h1>
           <p className="text-gray-600 mt-1">
-            {stats.total_admins} admins • {stats.total_superadmins} superadmins
+            Staff who can sign in to this admin site. {stats.total_admins} admins, {stats.total_superadmins} superadmins.
           </p>
         </div>
         <Button onClick={() => navigate("/admins/create")}>Add admin</Button>
@@ -144,7 +144,7 @@ export function AdminsList() {
           onChange={(e) => setRoleFilter(e.target.value)}
           className="px-4 py-3 rounded-xl border-2 border-gray-200"
         >
-          <option value="all">All Roles</option>
+          <option value="all">All roles</option>
           <option value="admin">Admin</option>
           <option value="superadmin">Superadmin</option>
         </select>

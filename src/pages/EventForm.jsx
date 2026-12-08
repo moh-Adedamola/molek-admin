@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom"
 import { eventsAPI } from "../api/endpoints"
 import { Button } from "../components/ui/Button"
 import { Input } from "../components/ui/Input"
-import { CalendarDays, ArrowLeft, ImageIcon } from "lucide-react"
+import { ArrowLeft, ImageIcon } from "lucide-react"
 
 export function EventForm() {
   const navigate = useNavigate()
@@ -89,8 +89,8 @@ export function EventForm() {
           <ArrowLeft size={20} />
         </button>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <CalendarDays size={26} /> {isEdit ? "Edit Event" : "New Event"}
+          <h1 className="text-2xl font-bold text-gray-900">
+            {isEdit ? "Edit event" : "Add event"}
           </h1>
           <p className="text-sm text-gray-500 mt-0.5">
             {isEdit ? "Update event details" : "Post a new event for students and visitors"}
@@ -143,7 +143,7 @@ export function EventForm() {
 
         {/* Image upload */}
         <div className="flex flex-col gap-2">
-          <label className="font-semibold text-gray-700">Cover Image (optional)</label>
+          <label className="font-semibold text-gray-700">Cover image (optional)</label>
           {existingImageUrl && !imageFile && (
             <div className="mb-2">
               <img src={existingImageUrl} alt="Current" className="h-32 rounded-lg object-cover" />
@@ -173,7 +173,7 @@ export function EventForm() {
         </label>
 
         <div className="flex gap-3 pt-2 border-t border-gray-100">
-          <Button type="submit" loading={loading}>{isEdit ? "Save Changes" : "Create Event"}</Button>
+          <Button type="submit" loading={loading}>{isEdit ? "Save changes" : "Add event"}</Button>
           <Button type="button" variant="secondary" onClick={() => navigate("/events")}>Cancel</Button>
         </div>
       </form>

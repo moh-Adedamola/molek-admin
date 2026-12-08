@@ -162,12 +162,12 @@ export function ExamResultsImport() {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">Import Exam Results</h1>
-            <p className="text-gray-600 mb-6">Import OBJ/CBT or Theory scores. OBJ + Theory together: 70 marks maximum.</p>
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">Import CBT scores</h1>
+            <p className="text-gray-600 mb-6">Bring in objective (OBJ) scores from the CBT app, or theory scores. OBJ and theory together are out of 70.</p>
 
             {/* Score Structure */}
             <div className="bg-blue-50 rounded-xl p-4 border-2 border-blue-200 mb-6">
-                <h3 className="font-semibold text-blue-900 mb-2"> Score Structure</h3>
+                <h3 className="font-semibold text-blue-900 mb-2"> How the 100 marks are split</h3>
                 <div className="grid grid-cols-4 gap-2 text-sm text-center">
                     <div className="bg-white/50 p-2 rounded"><strong>CA1</strong><br/>15</div>
                     <div className="bg-white/50 p-2 rounded"><strong>CA2</strong><br/>15</div>
@@ -184,11 +184,11 @@ export function ExamResultsImport() {
                 <div className="flex border-b border-gray-200">
                     <button onClick={() => { setActiveTab('obj'); setFile(null); setError(''); setSuccess(''); setUploadResults(null); }}
                         className={`flex-1 py-4 px-6 font-semibold ${activeTab === 'obj' ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-600' : 'text-gray-600 hover:bg-gray-50'}`}>
-                         OBJ/CBT Import
+                         OBJ scores (CBT)
                     </button>
                     <button onClick={() => { setActiveTab('theory'); setFile(null); setError(''); setSuccess(''); setUploadResults(null); }}
                         className={`flex-1 py-4 px-6 font-semibold ${activeTab === 'theory' ? 'bg-purple-50 text-purple-700 border-b-2 border-purple-600' : 'text-gray-600 hover:bg-gray-50'}`}>
-                         Theory Import
+                         Theory scores
                     </button>
                 </div>
 
@@ -196,17 +196,17 @@ export function ExamResultsImport() {
                     {/* Template Download with Class Filter */}
                     <div className="bg-green-50 rounded-xl p-4 border-2 border-green-200 mb-6">
                         <h3 className="font-semibold text-green-900 mb-3">
-                             Download {activeTab === 'obj' ? 'OBJ/CBT' : 'Theory'} Template (Pre-filled with Students)
+                             Download {activeTab === 'obj' ? 'OBJ/CBT' : 'theory'} template with your students already listed
                         </h3>
                         <div className="flex flex-col sm:flex-row gap-3">
                             <select aria-label="Class" value={templateClass} onChange={(e) => setTemplateClass(e.target.value)}
                                 className="flex-1 px-4 py-3 rounded-xl border-2 border-green-300">
-                                <option value="">Select Class</option>
+                                <option value="">Select class</option>
                                 {classLevels.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                             </select>
                             <button onClick={() => downloadTemplate(activeTab)} disabled={downloadingTemplate || !templateClass}
                                 className="px-4 py-3 rounded-xl border-2 border-green-400 text-green-700 font-semibold hover:bg-green-100 disabled:opacity-50 disabled:cursor-not-allowed">
-                                {downloadingTemplate ? ' Generating...' : ' Download Template'}
+                                {downloadingTemplate ? ' Generating...' : ' Download template'}
                             </button>
                         </div>
                         <p className="text-xs text-green-800 mt-2">
@@ -216,7 +216,7 @@ export function ExamResultsImport() {
 
                     {/* CSV Format */}
                     <div className={`mb-6 p-4 rounded-lg border ${activeTab === 'obj' ? 'bg-blue-50 border-blue-200' : 'bg-purple-50 border-purple-200'}`}>
-                        <h3 className="font-semibold mb-2"> CSV Format:</h3>
+                        <h3 className="font-semibold mb-2"> CSV columns:</h3>
                         <code className="text-sm block bg-white p-2 rounded font-mono mb-2">
                             {activeTab === 'obj' ? 'admission_number,student_name,subject,obj_score,total_questions' : 'admission_number,student_name,subject,theory_score'}
                         </code>
@@ -226,10 +226,10 @@ export function ExamResultsImport() {
                     <form onSubmit={handleSubmit} className="space-y-6">
                         {/* Session */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Academic Session *</label>
-                            <select aria-label="Academic Session" value={selectedSession} onChange={(e) => { setSelectedSession(e.target.value); setSelectedTerm(''); }}
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Session *</label>
+                            <select aria-label="Session" value={selectedSession} onChange={(e) => { setSelectedSession(e.target.value); setSelectedTerm(''); }}
                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg" required>
-                                <option value="">Select Session</option>
+                                <option value="">Select session</option>
                                 {sessions.map(s => <option key={s.id} value={s.id}>{s.name} {(s.is_current || s.is_active) && "(Current)"}</option>)}
                             </select>
                         </div>
@@ -239,14 +239,14 @@ export function ExamResultsImport() {
                             <label className="block text-sm font-medium text-gray-700 mb-2">Term *</label>
                             <select aria-label="Term" value={selectedTerm} onChange={(e) => setSelectedTerm(e.target.value)}
                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg" required disabled={!selectedSession}>
-                                <option value="">Select Term</option>
+                                <option value="">Select term</option>
                                 {terms.map(t => <option key={t.id} value={t.id}>{t.name} {(t.is_current || t.is_active) && "(Current)"}</option>)}
                             </select>
                         </div>
 
                         {/* File */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">CSV File *</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">CSV file *</label>
                             <input id="csv-file" aria-label="CSV file" type="file" accept=".csv" onChange={handleFileChange}
                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg" required />
                         </div>
@@ -264,7 +264,7 @@ export function ExamResultsImport() {
                     {/* Results */}
                     {uploadResults && (
                         <div className="mt-6 p-4 bg-gray-50 border border-gray-200 rounded-lg">
-                            <h3 className="font-semibold text-gray-900 mb-2">Upload Results:</h3>
+                            <h3 className="font-semibold text-gray-900 mb-2">Upload result:</h3>
                             <div className="text-sm space-y-1">
                                 {uploadResults.created !== undefined && <p className="text-green-600"> Created: {uploadResults.created}</p>}
                                 {uploadResults.updated !== undefined && <p className="text-blue-600"> Updated: {uploadResults.updated}</p>}
@@ -293,12 +293,12 @@ export function ExamResultsImport() {
 
             {/* Workflow */}
             <div className="mt-6 bg-white rounded-lg shadow p-6">
-                <h3 className="font-semibold text-gray-900 mb-3"> Recommended Order</h3>
+                <h3 className="font-semibold text-gray-900 mb-3"> Recommended order</h3>
                 <ol className="list-decimal list-inside text-sm text-gray-700 space-y-1">
-                    <li><strong>First:</strong> Upload CA Scores (CA1 + CA2)</li>
+                    <li><strong>First:</strong> Upload CA scores (CA1 + CA2)</li>
                     <li><strong>Second:</strong> Import OBJ/CBT scores from CBT export</li>
-                    <li><strong>Third:</strong> Upload Theory scores</li>
-                    <li><strong>Finally:</strong> Verify in Results Manager</li>
+                    <li><strong>Third:</strong> Upload theory scores</li>
+                    <li><strong>Finally:</strong> Check them on the Results page</li>
                 </ol>
             </div>
         </div>

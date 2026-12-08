@@ -148,7 +148,7 @@ export function GalleryForm() {
   return (
     <div className="max-w-2xl mx-auto">
       <h1 className="text-2xl font-bold text-gray-900 mb-6">
-        Create New Gallery 
+        Add gallery
       </h1>
 
       {mediaError && (
@@ -169,7 +169,7 @@ export function GalleryForm() {
 
         <div>
           <label className="block font-semibold text-gray-700 mb-2">
-            Upload Media Files * (Images or Videos) 
+            Photos or videos * 
           </label>
           <input
             ref={fileInputRef}
@@ -217,7 +217,7 @@ export function GalleryForm() {
                   onClick={() => fileInputRef.current?.click()}
                   className="mt-2 w-full border-dashed border-2"
                 >
-                  Add More Files 
+                  Add more photos
                 </Button>
               )}
             </div>
@@ -242,7 +242,7 @@ export function GalleryForm() {
 
         {uploadStatus === 'complete' && (
           <div className="p-4 bg-green-50 border border-green-200 text-green-700 rounded-lg text-center font-semibold">
-             Gallery created successfully! Redirecting...
+             Gallery added. Opening the gallery list...
           </div>
         )}
 

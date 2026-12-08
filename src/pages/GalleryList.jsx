@@ -92,7 +92,7 @@ export function GalleryList() {
     },
     {
       key: "created_by",
-      label: "Created By", hideOnMobile: true,
+      label: "Created by", hideOnMobile: true,
       render: (value) => value?.username || "Admin",
     },
     {
@@ -134,9 +134,9 @@ export function GalleryList() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Gallery Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Galleries</h1>
           <p className="text-sm text-gray-500 mt-1">
-            Total: {galleries.length} {galleries.length === 1 ? 'gallery' : 'galleries'}
+            Photo albums shown on the school website. {galleries.length} {galleries.length === 1 ? 'gallery' : 'galleries'}.
           </p>
         </div>
         <div className="flex gap-2">
@@ -148,7 +148,7 @@ export function GalleryList() {
             {loading ? 'Refreshing...' : ' Refresh'}
           </Button>
           <Button onClick={() => navigate("/galleries/create")}>
-             Add Gallery
+             Add gallery
           </Button>
         </div>
       </div>
@@ -167,7 +167,7 @@ export function GalleryList() {
             No galleries found
           </p>
           <Button onClick={() => navigate("/galleries/create")}>
-            Create Your First Gallery
+            Add your first gallery
           </Button>
         </div>
       )}

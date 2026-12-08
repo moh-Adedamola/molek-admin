@@ -262,7 +262,7 @@ export default function Routes() {
                 path="/news"
                 element={
                     <PrivateRoute requiredRoles={["admin", "superadmin"]}>
-                        <ContentList defaultContentType="news" pageTitle="News Management" />
+                        <ContentList defaultContentType="news" pageTitle="News" />
                     </PrivateRoute>
                 }
             />

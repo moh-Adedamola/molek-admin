@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { SlidersHorizontal, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import { academicSessionsAPI, classLevelsAPI, studentsAPI } from "../api/endpoints";
 import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Modal";
@@ -127,7 +127,7 @@ export function PromotionRules() {
     return (
         <div className="max-w-4xl mx-auto space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2"><SlidersHorizontal size={26} /> Promotion Rules</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Promotion rules</h1>
                 <p className="text-gray-600 mt-1">
                     Set what a student needs to be promoted. The pass mark saved here is also the one the broadsheet and the student portal use for "passed".
                 </p>

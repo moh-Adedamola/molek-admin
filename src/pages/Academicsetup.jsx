@@ -292,9 +292,9 @@ export function AcademicSetup() {
         <div className="max-w-7xl mx-auto space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-3">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900">Academic Setup</h1>
+                    <h1 className="text-2xl font-bold text-gray-900">Setup</h1>
                     <p className="text-gray-600 mt-1">
-                        Configure your school's academic structure
+                        Sessions, terms, classes and subjects. Set these up before you add students or scores.
                     </p>
                 </div>
             </div>
@@ -318,7 +318,7 @@ export function AcademicSetup() {
                 <div className="flex items-center justify-between mb-6">
                     <div>
                         <h2 className="text-2xl font-bold text-gray-900">
-                            Step 1: Class Levels
+                            Step 1: Classes
                         </h2>
                         <p className="text-gray-600 mt-1">
                             {classes.length === 0 ?
@@ -333,7 +333,7 @@ export function AcademicSetup() {
                             loading={loading}
                             size="lg"
                         >
-                             Create All Class Levels
+                             Create all classes
                         </Button>
                     )}
                 </div>
@@ -362,28 +362,28 @@ export function AcademicSetup() {
             {/* ========================================== */}
             <div className="bg-white rounded-2xl p-8 shadow-lg">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                    Step 2: Academic Sessions
+                    Step 2: Sessions
                 </h2>
 
                 {/* Create Form */}
                 <form onSubmit={handleCreateSession} className="mb-6">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                         <Input
-                            label="Session Name"
+                            label="Session name"
                             placeholder="2024/2025"
                             value={sessionForm.name}
                             onChange={(e) => setSessionForm({...sessionForm, name: e.target.value})}
                             required
                         />
                         <Input
-                            label="Start Date"
+                            label="Start date"
                             type="date"
                             value={sessionForm.start_date}
                             onChange={(e) => setSessionForm({...sessionForm, start_date: e.target.value})}
                             required
                         />
                         <Input
-                            label="End Date"
+                            label="End date"
                             type="date"
                             value={sessionForm.end_date}
                             onChange={(e) => setSessionForm({...sessionForm, end_date: e.target.value})}
@@ -391,7 +391,7 @@ export function AcademicSetup() {
                         />
                         <div className="flex items-end">
                             <Button type="submit" loading={loading} className="w-full">
-                                + Add Session
+                                Add session
                             </Button>
                         </div>
                     </div>
@@ -442,7 +442,7 @@ export function AcademicSetup() {
                                             variant="outline"
                                             onClick={() => handleSetActive(session.id, "session")}
                                         >
-                                            Set Active
+                                            Set active
                                         </Button>
                                     )}
                                     <Button
@@ -486,7 +486,7 @@ export function AcademicSetup() {
                                         className="w-full px-4 py-3 rounded-xl border-2 border-gray-200"
                                         required
                                     >
-                                        <option value="">Select Session</option>
+                                        <option value="">Select session</option>
                                         {sessions.map((s) => (
                                             <option key={s.id} value={s.id}>{s.name}</option>
                                         ))}
@@ -507,28 +507,28 @@ export function AcademicSetup() {
                                     </select>
                                 </div>
                                 <Input
-                                    label="Start Date"
+                                    label="Start date"
                                     type="date"
                                     value={termForm.start_date}
                                     onChange={(e) => setTermForm({...termForm, start_date: e.target.value})}
                                     required
                                 />
                                 <Input
-                                    label="End Date"
+                                    label="End date"
                                     type="date"
                                     value={termForm.end_date}
                                     onChange={(e) => setTermForm({...termForm, end_date: e.target.value})}
                                     required
                                 />
                                 <Input
-                                    label="School Resumes On"
+                                    label="School resumes on"
                                     type="date"
                                     value={termForm.school_resumes}
                                     onChange={(e) => setTermForm({...termForm, school_resumes: e.target.value})}
                                 />
                                 <div className="flex items-end">
                                     <Button type="submit" loading={loading} className="w-full">
-                                        + Add Term
+                                        Add term
                                     </Button>
                                 </div>
                             </div>
@@ -579,7 +579,7 @@ export function AcademicSetup() {
                                                     variant="outline"
                                                     onClick={() => handleSetActive(term.id, "term")}
                                                 >
-                                                    Set Active
+                                                    Set active
                                                 </Button>
                                             )}
                                             <Button
@@ -663,11 +663,11 @@ export function AcademicSetup() {
             {/* QUICK STATS */}
             {/* ========================================== */}
             <div className="bg-brand rounded-2xl p-8 text-white shadow-lg">
-                <h2 className="text-2xl font-bold mb-4">Setup Status</h2>
+                <h2 className="text-2xl font-bold mb-4">Setup progress</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-white/20 backdrop-blur rounded-xl p-4 text-center">
                         <div className="text-3xl font-bold">{classes.length}</div>
-                        <div className="text-sm opacity-90">Class Levels</div>
+                        <div className="text-sm opacity-90">Classes</div>
                     </div>
                     <div className="bg-white/20 backdrop-blur rounded-xl p-4 text-center">
                         <div className="text-3xl font-bold">{sessions.length}</div>
@@ -685,7 +685,7 @@ export function AcademicSetup() {
 
                 {classes.length >= 6 && sessions.length >= 1 && (
                     <div className="mt-4 bg-white/20 backdrop-blur rounded-xl p-4 text-center">
-                        <div className="text-lg font-bold"> Setup Complete!</div>
+                        <div className="text-lg font-bold"> Setup complete</div>
                         <div className="text-sm opacity-90 mt-1">
                             You can now register students and upload scores
                         </div>
