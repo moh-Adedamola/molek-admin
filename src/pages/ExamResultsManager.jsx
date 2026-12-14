@@ -127,7 +127,7 @@ export function ExamResultsManager() {
                 body: JSON.stringify({ session: parseInt(filters.session), term: parseInt(filters.term), class_level: filters.class_level ? parseInt(filters.class_level) : null })
             });
             const data = await response.json();
-            if (response.ok) { setMessage({ type: 'success', text: `Totals rechecked: ${data.totals_fixed || 0} scores corrected across ${data.subjects_processed || 0} subjects.` }); fetchResults(); }
+            if (response.ok) { setMessage({ type: 'success', text: `Totals and positions rechecked for ${data.totals_fixed || 0} scores across ${data.subjects_processed || 0} subjects.` }); fetchResults(); }
             else { setMessage({ type: 'error', text: data.error || 'Recalculation failed.' }); }
         } catch { setMessage({ type: 'error', text: 'Could not recalculate. Check your connection.' }); }
         finally { setLoading(false); }
